@@ -164,7 +164,7 @@ export const initialPortfolioData: PortfolioData = {
       longDescription: "Livria fue desarrollado como un ecosistema multiplataforma modular para conectar lectores y distribuidores. Integra una aplicación web completa con Vue 3 y Vite, una app móvil nativa en Flutter para usuarios finales y un panel administrativo en Jetpack Compose para moderación, todo respaldado por una API robusta en C# (.NET).",
       category: "fullstack",
       tags: ["Vue.js", "Vite", "Flutter", "Jetpack Compose", "C# (.NET)", "OpenAPI/Swagger", "Clean Architecture", "REST APIs"],
-      image: "https://images.unsplash.com/photo-1507842229451-7f01be85ab4d?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
       featured: true,
       year: "2025",
       impactMetric: "Ecosistema full-stack multiplataforma (Web, Mobile & Admin) con Clean Architecture",

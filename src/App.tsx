@@ -1,60 +1,72 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
+import { GalleryScene } from './gallery/GalleryScene';
+import { GalleryOverlay } from './gallery/GalleryOverlay';
+import { nav } from './gallery/nav';
 import { AboutSection } from './components/AboutSection';
-import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProfilesSection } from './components/ProfilesSection';
-import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { CustomizerModal } from './components/CustomizerModal';
-import { CheckCircle2 } from 'lucide-react';
+import { X } from 'lucide-react';
 
-const ToastNotification: React.FC = () => {
-  const { toastMessage } = usePortfolio();
+const GalleryApp: React.FC = () => {
+  const { data, language, setLanguage, setSelectedProject, selectedProject, isResumeOpen, setIsResumeOpen, isCustomizerOpen, toastMessage } = usePortfolio();
+  const [active, setActive] = useState(-1);
+  const [progress, setProgress] = useState(0);
+  const [infoOpen, setInfoOpen] = useState(false);
 
-  if (!toastMessage) return null;
+  const onActive = useCallback((i: number, p: number) => {
+    setActive(i);
+    setProgress(p);
+  }, []);
 
-  return (
-    <div
-      id="portfolio-toast"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-none bg-[#111] border border-white/20 text-[#FAFAFA] text-xs font-mono shadow-2xl backdrop-blur-md animate-fade-in"
-    >
-      <div className="w-2 h-2 rounded-full bg-[#9E1B38] shrink-0" />
-      <span>{toastMessage}</span>
-    </div>
-  );
-};
-
-const PortfolioAppContent: React.FC = () => {
-  const { theme } = usePortfolio();
-  const isDark = theme === 'dark';
+  // Bloquea el recorrido mientras hay un panel abierto
+  useEffect(() => {
+    nav.locked = infoOpen || !!selectedProject || isResumeOpen || isCustomizerOpen;
+  }, [infoOpen, selectedProject, isResumeOpen, isCustomizerOpen]);
 
   return (
-    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${
-      isDark ? 'bg-[#050505] text-[#FAFAFA]' : 'bg-[#FAFAFA] text-[#0A0A0A]'
-    }`}>
-      <Navbar />
+    <div className="dark bg-[#030303] text-[#FAFAFA] min-h-screen overflow-hidden">
+      <GalleryScene projects={data.projects} onSelect={setSelectedProject} onActive={onActive} />
+      <GalleryOverlay
+        name={data.profile.name}
+        role={data.profile.role}
+        email={data.profile.email}
+        projects={data.projects}
+        active={active}
+        progress={progress}
+        language={language}
+        setLanguage={setLanguage}
+        onInfo={() => setInfoOpen(true)}
+        onResume={() => setIsResumeOpen(true)}
+        onOpen={setSelectedProject}
+      />
 
-      <main className="flex-1">
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProfilesSection />
-      </main>
+      {infoOpen && (
+        <div className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-md overflow-y-auto">
+          <button
+            onClick={() => setInfoOpen(false)}
+            className="fixed top-5 right-5 md:top-8 md:right-8 z-50 p-2 border border-white/30 hover:bg-white hover:text-black transition-colors"
+            aria-label="Cerrar"
+          >
+            <X size={18} />
+          </button>
+          <AboutSection />
+          <SkillsSection />
+          <ExperienceSection />
+          <ProfilesSection />
+        </div>
+      )}
 
-      <Footer />
-
-      {/* Interactive Modals */}
       <ProjectModal />
       <ResumeModal />
       <CustomizerModal />
-      <ToastNotification />
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-[60] px-4 py-3 bg-[#111] border border-white/20 text-xs font-mono">{toastMessage}</div>
+      )}
     </div>
   );
 };
@@ -62,7 +74,7 @@ const PortfolioAppContent: React.FC = () => {
 export default function App() {
   return (
     <PortfolioProvider>
-      <PortfolioAppContent />
+      <GalleryApp />
     </PortfolioProvider>
   );
 }
