@@ -6,7 +6,7 @@ import { GS, GalleryStrings } from './strings';
 import { ProjectItem, SkillCategory, SocialLink } from '../types';
 import { Bench, Bust, INK, Lamp, Nail, Plant, Stairs, Statue, Sunburst, Vase, Visitor } from './art';
 
-const ROMAN = ['I', 'II', 'III', 'IV'];
+const ROMAN = ['1', '2', '3', '4'];
 const LEVEL: Record<string, number> = { Expert: 4, Advanced: 3, Proficient: 2, Exploring: 1 };
 
 const X = {
@@ -63,13 +63,13 @@ const RoomTag: React.FC<{ index: number; strings: GalleryStrings }> = ({ index, 
     transition={{ duration: 0.6 }}
     className="mb-10 max-w-2xl"
   >
-    <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-      <span className="inline-flex items-center justify-center w-9 h-9 border-2 border-[#1b1410] rounded-full bg-[#fbe9d6] font-serif text-base tracking-normal">
+    <div className="flex items-center gap-3 font-mono text-[14px] tracking-[0.3em] uppercase">
+      <span className="inline-flex items-center justify-center w-9 h-9 border-2 border-[#1b1410] rounded-full bg-[#fbe9d6] font-mono text-lg tracking-normal">
         {ROMAN[index]}
       </span>
-      <span>{strings.rooms[index].name.split('·')[0].trim()}</span>
+      <span>{strings.rooms[index].name.split('·')[0].trim().replace(/\s[IV]+$/, ' ' + (index + 1))}</span>
     </div>
-    <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] mt-3">{strings.rooms[index].short}</h2>
+    <h2 className="font-serif text-6xl md:text-8xl leading-[0.95] mt-3">{strings.rooms[index].short}</h2>
     <svg viewBox="0 0 300 12" className="w-56 mt-3" fill="none" aria-hidden>
       <path d="M2 7 Q 20 -2 38 7 T 74 7 T 110 7 T 146 7 T 182 7 T 218 7 T 254 7 T 298 7" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
     </svg>
@@ -120,17 +120,17 @@ const Dots: React.FC<{ level: string }> = ({ level }) => (
 const SkillFrame: React.FC<{ cat: SkillCategory; k: number; strings: GalleryStrings }> = ({ cat, k, strings }) => (
   <Frame className={k % 3 === 1 ? 'lg:mb-10' : ''} tilt={k % 2 ? 0.4 : -0.4} delay={(k % 3) * 0.08}>
     <div className="px-3 py-2 min-w-0">
-      <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">
+      <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">
         {strings.stack} · {ROMAN[k] ?? k + 1}
       </p>
-      <h3 className="font-serif text-3xl leading-none mt-1">{cat.title}</h3>
-      <p className="font-hand text-xl leading-snug mt-2 opacity-90">{cat.description}</p>
+      <h3 className="font-serif text-4xl leading-none mt-1">{cat.title}</h3>
+      <p className="font-hand text-lg leading-snug mt-2 opacity-90">{cat.description}</p>
       <ul className="mt-3 divide-y divide-[#1b1410]/25 border-y-2 border-[#1b1410]">
         {cat.skills.slice(0, 9).map((s) => (
-          <li key={s.name} className="flex items-center justify-between gap-3 py-1.5 text-[14px]">
+          <li key={s.name} className="flex items-center justify-between gap-3 py-1.5 text-[18px]">
             <span className="truncate">{s.name}</span>
             <span className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-[10px] opacity-60">{s.years}</span>
+              <span className="font-mono text-[13px] opacity-85">{s.years}</span>
               <Dots level={s.level} />
             </span>
           </li>
@@ -154,16 +154,16 @@ const ProjectPiece: React.FC<{ p: ProjectItem; n: number; k: number; strings: Ga
       <Frame className="w-full" tilt={k % 2 ? 0.5 : -0.5} onClick={() => onOpen(p)} delay={0.05}>
         <div className={`relative overflow-hidden ${sz.a} group`}>
           <img src={p.image} alt={p.title} className="absolute inset-0 w-full h-full object-cover art-img group-hover:scale-105 transition-transform duration-500" loading="lazy" referrerPolicy="no-referrer" />
-          <span className="absolute inset-x-0 bottom-0 bg-[#fbe9d6] border-t-2 border-[#1b1410] font-mono text-[11px] tracking-[0.2em] uppercase px-3 py-1.5 translate-y-full group-hover:translate-y-0 transition-transform flex justify-between">
+          <span className="absolute inset-x-0 bottom-0 bg-[#fbe9d6] border-t-2 border-[#1b1410] font-mono text-[14px] tracking-[0.2em] uppercase px-3 py-1.5 translate-y-full group-hover:translate-y-0 transition-transform flex justify-between">
             {strings.viewProject} <ArrowUpRight size={14} />
           </span>
         </div>
       </Frame>
       <div className="plaque mt-5 w-[85%] max-w-sm">
-        <p className="font-mono text-[10px] tracking-[0.25em] uppercase opacity-70">
+        <p className="font-mono text-[13px] tracking-[0.25em] uppercase opacity-90">
           {String(n).padStart(2, '0')} · {p.year}
         </p>
-        <p className="font-serif text-2xl leading-tight">{p.title.split(' — ')[0]}</p>
+        <p className="font-serif text-3xl leading-tight">{p.title.split(' — ')[0]}</p>
         <p className="font-hand text-lg leading-tight opacity-85">{p.tags.slice(0, 3).join(' · ')}</p>
       </div>
     </div>
@@ -204,10 +204,10 @@ export const Museum: React.FC = () => {
       <header className="fixed top-0 inset-x-0 z-40 bg-[#fbe9d6]/95 backdrop-blur border-b-[3px] border-[#1b1410]">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between px-5 md:px-8 py-3">
           <button onClick={() => go(0)} className="text-left leading-none">
-            <span className="font-serif text-2xl md:text-3xl">{profile.name}</span>
-            <span className="hidden md:block font-mono text-[10px] tracking-[0.25em] uppercase mt-1 opacity-70">{profile.role}</span>
+            <span className="font-serif text-3xl md:text-4xl">{profile.name}</span>
+            <span className="hidden md:block font-mono text-[13px] tracking-[0.25em] uppercase mt-1 opacity-90">{profile.role}</span>
           </button>
-          <nav className="flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.18em]">
+          <nav className="flex items-center gap-4 font-mono text-[15px] uppercase tracking-[0.18em]">
             <button onClick={() => setIsResumeOpen(true)} className="px-3 py-1 border-2 border-[#1b1410] bg-[#f0a98f] hover:bg-[#1b1410] hover:text-[#fbe9d6] transition-colors">
               {strings.cv}
             </button>
@@ -227,7 +227,7 @@ export const Museum: React.FC = () => {
             key={r}
             onClick={() => go(i)}
             title={strings.rooms[i].name}
-            className={`w-10 h-10 rounded-full border-2 border-[#1b1410] font-serif text-lg transition-colors ${active === i ? 'bg-[#1b1410] text-[#fbe9d6]' : 'bg-[#fbe9d6] hover:bg-[#f0a98f]'}`}
+            className={`w-10 h-10 rounded-full border-2 border-[#1b1410] font-mono text-xl transition-colors ${active === i ? 'bg-[#1b1410] text-[#fbe9d6]' : 'bg-[#fbe9d6] hover:bg-[#f0a98f]'}`}
           >
             {r}
           </button>
@@ -241,11 +241,11 @@ export const Museum: React.FC = () => {
           <div className="relative mx-auto w-full max-w-[380px] mt-10">
             <Sunburst className="absolute -top-[58px] left-1/2 -translate-x-1/2 w-44 z-10" />
             <div className="arch">
-              <p className="font-mono text-[11px] tracking-[0.3em] uppercase">{strings.kicker}</p>
-              <h1 className="font-serif text-7xl md:text-8xl leading-[0.9] mt-2">{strings.title}</h1>
-              <p className="font-mono text-[12px] tracking-[0.22em] uppercase mt-3">{profile.name}</p>
+              <p className="font-mono text-[14px] tracking-[0.3em] uppercase">{strings.kicker}</p>
+              <h1 className="font-serif text-8xl md:text-9xl leading-[1.05] mt-5">{strings.title}</h1>
+              <p className="font-mono text-[15px] tracking-[0.22em] uppercase mt-3">{profile.name}</p>
               <p className="font-hand text-[26px] leading-snug mt-5">{strings.desc}</p>
-              <ul className="mt-6 space-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
+              <ul className="mt-6 space-y-1 font-mono text-[14px] uppercase tracking-[0.14em]">
                 {strings.rooms.map((r, i) => (
                   <li key={i}>
                     <button onClick={() => go(i === 0 ? 0 : i)} className="hover:underline underline-offset-4 text-left">
@@ -254,7 +254,7 @@ export const Museum: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 font-hand text-xl opacity-80 animate-bounce">↓ {x.scroll}</p>
+              <p className="mt-8 font-hand text-xl opacity-90 animate-bounce">↓ {x.scroll}</p>
             </div>
           </div>
 
@@ -266,25 +266,25 @@ export const Museum: React.FC = () => {
 
             <Frame className="w-full md:w-[390px]" tilt={0.4} delay={0.05}>
               <div className="px-3 py-2">
-                <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">{strings.who}</p>
-                <h3 className="font-serif text-4xl leading-none mt-1">{profile.name}</h3>
+                <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">{strings.who}</p>
+                <h3 className="font-serif text-5xl leading-none mt-1">{profile.name}</h3>
                 <p className="font-hand text-2xl mt-1">
                   {profile.role} · {profile.pronouns}
                 </p>
-                <p className="text-[15px] leading-relaxed mt-3">{profile.headline}</p>
-                <p className="font-mono text-[11px] mt-3">◈ {profile.location}</p>
-                <p className="font-mono text-[11px] mt-1">◈ {profile.availability}</p>
+                <p className="text-[19px] leading-relaxed mt-3">{profile.headline}</p>
+                <p className="font-mono text-[14px] mt-3">◈ {profile.location}</p>
+                <p className="font-mono text-[14px] mt-1">◈ {profile.availability}</p>
               </div>
             </Frame>
 
             {[0, 2].map((i) => (
               <Frame key={i} className="w-full md:w-[340px]" tilt={i ? -0.5 : 0.5} delay={0.08}>
                 <div className="px-3 py-2">
-                  <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">
-                    {strings.bio} · {i ? 'II' : 'I'}
+                  <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">
+                    {strings.bio} · {i ? 2 : 1}
                   </p>
                   {profile.bioParagraphs.slice(i, i + 2).map((para, j) => (
-                    <p key={j} className="text-[14px] leading-relaxed mt-2">
+                    <p key={j} className="text-[18px] leading-relaxed mt-2">
                       {para}
                     </p>
                   ))}
@@ -294,12 +294,12 @@ export const Museum: React.FC = () => {
 
             <Frame className="w-full md:w-[330px]" tilt={0.3}>
               <div className="px-3 py-2">
-                <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">{strings.stats}</p>
+                <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">{strings.stats}</p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-3 mt-2">
                   {profile.stats.map((s) => (
                     <div key={s.label}>
-                      <p className="font-serif text-4xl leading-none">{s.value}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-wider mt-1 leading-tight">{s.label}</p>
+                      <p className="font-hand text-5xl leading-none">{s.value}</p>
+                      <p className="font-mono text-[13px] uppercase tracking-wider mt-1 leading-tight">{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -312,10 +312,10 @@ export const Museum: React.FC = () => {
                   <div className="px-2 py-1.5">
                     <div className="flex items-center gap-2">
                       {iconFor(l)}
-                      <span className="font-mono text-[11px] uppercase tracking-wider">{l.label.split('·')[0]}</span>
+                      <span className="font-mono text-[14px] uppercase tracking-wider">{l.label.split('·')[0]}</span>
                       <ArrowUpRight size={14} className="ml-auto" />
                     </div>
-                    <p className="text-[11px] mt-1 break-all opacity-80">{l.username}</p>
+                    <p className="text-[14px] mt-1 break-all opacity-90">{l.username}</p>
                   </div>
                 </Frame>
               ))}
@@ -347,16 +347,16 @@ export const Museum: React.FC = () => {
         <div className="grid md:grid-cols-2 gap-x-10 gap-y-12 mt-16 items-start">
           <Frame tilt={-0.3}>
             <div className="px-3 py-2">
-              <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">{strings.experience}</p>
+              <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">{strings.experience}</p>
               {experiences.map((e) => (
                 <div key={e.id} className="mt-3 first:mt-1">
-                  <h3 className="font-serif text-2xl leading-tight">
-                    {e.role} <span className="opacity-60">—</span> {e.company}
+                  <h3 className="font-serif text-3xl leading-tight">
+                    {e.role} <span className="opacity-85">—</span> {e.company}
                   </h3>
-                  <p className="font-mono text-[11px] opacity-70">
+                  <p className="font-mono text-[14px] opacity-90">
                     {e.period} · {e.location}
                   </p>
-                  <p className="text-[14px] leading-relaxed mt-1">{e.description}</p>
+                  <p className="text-[18px] leading-relaxed mt-1">{e.description}</p>
                   <p className="font-hand text-lg mt-1 opacity-85">{e.technologies.slice(0, 6).join(' · ')}</p>
                 </div>
               ))}
@@ -364,11 +364,11 @@ export const Museum: React.FC = () => {
           </Frame>
           <Frame tilt={0.3} delay={0.08}>
             <div className="px-3 py-2">
-              <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">{strings.education}</p>
+              <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">{strings.education}</p>
               {educations.map((e) => (
                 <div key={e.id} className="mt-3 first:mt-1">
-                  <h3 className="font-serif text-xl leading-tight">{e.degree}</h3>
-                  <p className="font-mono text-[11px] opacity-70">
+                  <h3 className="font-serif text-2xl leading-tight">{e.degree}</h3>
+                  <p className="font-mono text-[14px] opacity-90">
                     {e.institution} · {e.period}
                   </p>
                   {e.honors && <p className="font-hand text-lg opacity-90">★ {e.honors}</p>}
@@ -406,13 +406,13 @@ export const Museum: React.FC = () => {
         <div className="mt-24 grid lg:grid-cols-[1fr_340px] gap-12 items-end">
           <Frame tilt={-0.4}>
             <div className="px-4 py-3">
-              <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-70">{strings.contact}</p>
-              <h3 className="font-serif text-4xl md:text-5xl leading-none mt-1">{strings.thanks}</h3>
+              <p className="font-mono text-[13px] tracking-[0.3em] uppercase opacity-90">{strings.contact}</p>
+              <h3 className="font-serif text-5xl md:text-6xl leading-none mt-1">{strings.thanks}</h3>
               <a href={`mailto:${profile.email}`} className="font-hand text-3xl md:text-4xl underline decoration-2 underline-offset-4 break-all mt-3 inline-block hover:text-[#c8452d]">
                 {profile.email}
               </a>
-              {phone && <p className="font-mono text-[12px] mt-3">{phone.username}</p>}
-              <p className="font-mono text-[11px] mt-1 opacity-80">◈ {profile.location}</p>
+              {phone && <p className="font-mono text-[15px] mt-3">{phone.username}</p>}
+              <p className="font-mono text-[14px] mt-1 opacity-90">◈ {profile.location}</p>
             </div>
           </Frame>
 
@@ -420,8 +420,8 @@ export const Museum: React.FC = () => {
           <a href={`mailto:${profile.email}`} className="relative block mx-auto w-full max-w-[300px] mt-14">
             <Sunburst className="absolute -top-[50px] left-1/2 -translate-x-1/2 w-36 z-10" />
             <div className="arch !min-h-[300px] !pt-16 text-center">
-              <p className="font-mono text-[11px] tracking-[0.4em] uppercase">{x.exit}</p>
-              <p className="font-serif text-5xl leading-none mt-2">{x.exitHint}</p>
+              <p className="font-mono text-[14px] tracking-[0.4em] uppercase">{x.exit}</p>
+              <p className="font-serif text-6xl leading-none mt-2">{x.exitHint}</p>
               <ArrowUpRight className="mx-auto mt-4" size={34} strokeWidth={1.6} />
             </div>
           </a>
