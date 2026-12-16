@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CERTIFICATES, ISSUERS } from '../site/certificates';
-import { X, Printer, Download, Briefcase, GraduationCap, Mail } from 'lucide-react';
+import { X, Download, Briefcase, GraduationCap, Mail } from 'lucide-react';
 
 // Currículum con el mismo lenguaje visual del sitio (tarjetas pastel, Bebas Neue, píldoras).
 export const ResumeModal: React.FC = () => {
-  const { data, isResumeOpen, setIsResumeOpen, showToast, t } = usePortfolio();
+  const { data, isResumeOpen, setIsResumeOpen, t, language } = usePortfolio();
   const { profile, experiences, educations, skillCategories } = data;
 
   useEffect(() => {
@@ -27,17 +27,6 @@ export const ResumeModal: React.FC = () => {
   const close = () => setIsResumeOpen(false);
   // Las etiquetas traducidas traen "01 //" y "//" decorativos: se limpian aquí
   const clean = (x: string) => x.replace(/^\s*\d+\s*\/\/\s*/, "").replace(/\s*\/\/\s*$/, "");
-
-  const handleDownloadJSON = () => {
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
-    const a = document.createElement('a');
-    a.setAttribute('href', dataStr);
-    a.setAttribute('download', `${profile.name.replace(/\s+/g, '_')}_Portfolio_Resume.json`);
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    showToast(t.toasts.resumeDownloaded);
-  };
 
   const SectionTitle: React.FC<{ n: string; icon?: React.ReactNode; children: React.ReactNode }> = ({ n, icon, children }) => (
     <h3 className="font-display uppercase text-4xl sm:text-5xl leading-none flex items-center gap-3 border-t border-[var(--ink)] pt-6">
@@ -64,12 +53,14 @@ export const ResumeModal: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-[var(--ink-15)]">
           <span className="font-display uppercase text-2xl leading-none">CV</span>
           <div className="flex items-center gap-2">
-            <button id="print-resume-btn" onClick={() => window.print()} className={pill}>
-              <Printer size={14} /> PDF
-            </button>
-            <button id="download-resume-json-btn" onClick={handleDownloadJSON} className={pill}>
-              <Download size={14} /> JSON
-            </button>
+            <a
+              id="print-resume-btn"
+              href={`/cv/CV_Ainhoa_Castillo_${language}.pdf`}
+              download
+              className={pill}
+            >
+              <Download size={14} /> PDF · A4
+            </a>
             <button
               id="close-resume-btn"
               onClick={close}

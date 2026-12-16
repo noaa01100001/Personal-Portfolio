@@ -246,7 +246,8 @@ export const Site: React.FC = () => {
           </div>
 
           {tab === 'profile' && (
-            <Reveal className="grid md:grid-cols-2 gap-x-14 gap-y-4 mt-10 text-[15px] leading-relaxed max-w-5xl">
+            <Reveal className="mt-10 flex flex-col-reverse md:flex-row md:items-start gap-8 md:gap-14">
+              <div className="grid md:grid-cols-2 gap-x-14 gap-y-4 text-[15px] leading-relaxed max-w-4xl flex-1">
               {profile.bioParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -260,6 +261,12 @@ export const Site: React.FC = () => {
                   ))}
                 </div>
               )}
+              </div>
+              <img
+                src="/ainhoa.png"
+                alt={profile.name}
+                className="w-36 md:w-44 aspect-[6/7] object-cover rounded-[28px] border-2 border-[var(--ink)] shrink-0"
+              />
             </Reveal>
           )}
 
