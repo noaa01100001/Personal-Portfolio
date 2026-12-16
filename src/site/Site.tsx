@@ -336,7 +336,6 @@ export const Site: React.FC = () => {
               <Reveal key={c.id} delay={(i % 2) * 0.08} className="border-t border-[#0e0e0e] py-6 group">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display uppercase text-[2.6rem] md:text-5xl leading-[0.92] group-hover:text-[#d4407a] transition-colors">{c.title}</h3>
-                  <ArrowUpRight size={22} className="shrink-0 mt-2" />
                 </div>
                 <p className="text-[12.5px] leading-snug mt-3 max-w-sm opacity-80">{c.description}</p>
                 <div className="flex flex-wrap gap-1.5 mt-4">

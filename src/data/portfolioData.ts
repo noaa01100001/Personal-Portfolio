@@ -13,8 +13,8 @@ export const initialPortfolioData: PortfolioData = {
     bioParagraphs: [
       "Estudiante de 8vo ciclo de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas (UPC), perteneciente al Décimo Superior, actualmente desempeñándome como QA Trainee en Mandü (empresa del grupo Visma).",
       "En mi día a día combino el control de calidad, diseñando y ejecutando casos de prueba manuales y automatizados con Cypress y Selenium, y gestionando incidencias en Jira, con experiencia previa como desarrolladora. Trabajé con Vue.js, Angular y Flutter en frontend, y con C#, Java y Node.js en backend, aplicando siempre principios de SOLID, DDD y metodologías ágiles como Scrum.",
-      "Este perfil híbrido entre desarrollo y calidad me permite comprender el ciclo de vida completo del software y aportar una mirada crítica, analítica y orientada al detalle en cada etapa del testing.",
-      "Paralelo a mis estudios, trabajé como Barista de Especialidad, donde desarrollé precisión técnica, capacidad de análisis bajo presión y comunicación efectiva con equipos diversos. Son habilidades que hoy aplico directamente al testing de software y al trabajo colaborativo en entornos multidisciplinarios."
+      "Paralelo a mis estudios, trabajé como Barista de Especialidad, donde desarrollé precisión técnica, capacidad de análisis bajo presión y comunicación efectiva con equipos diversos. Son habilidades que hoy aplico directamente al testing de software y al trabajo colaborativo en entornos multidisciplinarios.",
+      "Este perfil híbrido entre desarrollo y calidad me permite comprender el ciclo de vida completo del software y aportar una mirada crítica, analítica y orientada al detalle en cada etapa del testing."
     ],
     coreValues: [
       {
