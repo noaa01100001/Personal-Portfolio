@@ -329,15 +329,22 @@ export const Site: React.FC = () => {
           </div>
 
           <div ref={projRef} className="flex gap-5 overflow-x-auto no-scrollbar snap-x pb-2 -mr-5 md:-mr-12 pr-5 md:pr-12">
-            {projects.map((p: ProjectItem, i) => (
-              <motion.button
+            {projects.map((p: ProjectItem, i) => {
+              // Fullstack → su GitHub; el resto → sitio en vivo. Sin enlace útil → ficha (modal)
+              const href = p.category === 'fullstack' ? p.githubUrl : p.liveUrl;
+              const direct = !!href && href !== 'https://github.com';
+              return (
+              <motion.a
                 key={p.id}
-                onClick={() => setSelectedProject(p)}
+                href={direct ? href : undefined}
+                target={direct ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                onClick={direct ? undefined : () => setSelectedProject(p)}
                 initial={{ opacity: 0, x: 60 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '0px -5% 0px 0px' }}
                 transition={{ duration: 0.6, delay: Math.min(i, 3) * 0.08 }}
-                className="group relative snap-start shrink-0 w-[300px] md:w-[340px] h-[520px] md:h-[600px] rounded-[22px] overflow-hidden text-left text-white"
+                className="group relative snap-start shrink-0 w-[300px] md:w-[340px] h-[520px] md:h-[600px] rounded-[22px] overflow-hidden text-left text-white cursor-pointer"
               >
                 <img src={p.image} alt={p.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
@@ -352,8 +359,9 @@ export const Site: React.FC = () => {
                     {s.viewProject} <ArrowRight size={14} />
                   </span>
                 </div>
-              </motion.button>
-            ))}
+              </motion.a>
+              );
+            })}
           </div>
         </div>
       </section>
