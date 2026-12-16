@@ -29,7 +29,7 @@ export interface Certificate {
 // Especializaciones de Coursera, más recientes primero
 export const CERTIFICATES: Certificate[] = [
   { title: 'Survey Data Collection and Analytics', issuer: 'umd', issuerLabel: 'University of Maryland & University of Michigan', date: 'Jul 2026', pdf: 'Survey_specialization.pdf' },
-  { title: 'Generative AI Leader Certification', issuer: 'google', issuerLabel: 'Google Skills', date: 'Jun 2026', pdf: '', url: 'https://www.skills.google/paths/1951' },
+  { title: 'Generative AI Leader Certification', issuer: 'google', issuerLabel: 'Google Skills', date: 'Jun 2026', pdf: '', url: 'https://www.skills.google/public_profiles/492bfa33-c3ca-4530-9f5f-1ba0bf88b3d5/badges/25038985' },
   { title: 'Culture-Driven Team Building', issuer: 'upenn', date: 'Dic 2025', pdf: 'Culture_specialization.pdf' },
   { title: 'Python for Everybody', issuer: 'umich', date: 'Nov 2025', pdf: 'PythonForEverybody_Course.pdf' },
   { title: 'Introduction to Generative AI (Badge)', issuer: 'google', issuerLabel: 'Google Skills', date: 'Nov 2025', pdf: '', url: 'https://www.skills.google/public_profiles/492bfa33-c3ca-4530-9f5f-1ba0bf88b3d5/badges/20268097', image: '/badges/intro-generative-ai.png' },

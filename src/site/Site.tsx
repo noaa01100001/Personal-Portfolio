@@ -172,20 +172,16 @@ export const Site: React.FC = () => {
           </div>
 
           {/* título gigante */}
-          <div className="absolute inset-x-0 bottom-[22%] md:bottom-[20%] px-5 md:px-9 z-10">
-            <p className="text-white/90 text-sm md:text-base mb-2 md:mb-0">{s.heroHello}</p>
-            <h1 className="font-display uppercase text-white leading-[0.82] whitespace-nowrap text-[clamp(3.4rem,14.4vw,15.5rem)] tracking-[-0.01em]">
-              {profile.name.split(' ').slice(0, 2).join(' ')}
+          <div className="absolute inset-x-0 bottom-[26%] md:bottom-[24%] px-5 md:px-9 z-10">
+            <p className="font-display uppercase text-[#fcd116] text-[clamp(2.2rem,5vw,5rem)] leading-none mb-1 md:mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">{s.heroHello}</p>
+            <h1 className="font-display uppercase text-white leading-[0.84] md:whitespace-nowrap text-[clamp(3.4rem,10.2vw,12rem)] tracking-[-0.01em]">
+              {profile.name}
             </h1>
           </div>
 
-          {/* textos pequeños */}
-          <div className="absolute z-10 left-5 md:left-9 bottom-6 md:bottom-8 max-w-[260px] text-white/85 text-[11px] leading-relaxed hidden md:block">
-            {profile.bioParagraphs[0].slice(0, 190)}…
-          </div>
-          <div className="absolute z-10 right-5 md:right-[330px] bottom-24 md:bottom-8 max-w-[300px] text-white/90 text-[12px] leading-relaxed">
-            <p className="font-medium text-[13px] mb-1">{profile.role}</p>
-            {profile.headline.slice(0, 130)}…
+          {/* headline */}
+          <div className="absolute z-10 left-5 md:left-9 bottom-6 md:bottom-8 max-w-[520px] md:max-w-[560px] pr-44 md:pr-0 text-white/90 text-[12px] md:text-[14px] leading-relaxed">
+            {profile.headline}
           </div>
 
           {/* pestaña negra con CTA */}
