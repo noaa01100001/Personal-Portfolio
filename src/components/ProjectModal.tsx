@@ -73,9 +73,9 @@ export const ProjectModal: React.FC = () => {
               <span className="bg-white/25 backdrop-blur-md rounded-full px-3 py-1">★ {p.year}</span>
             </div>
             {p.impactMetric && (
-              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/90 text-[#0e0e0e] backdrop-blur rounded-full px-4 py-2 text-[12px] font-medium flex items-center gap-2">
-                <Zap size={14} className="shrink-0" />
-                <span className="truncate">{p.impactMetric}</span>
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/90 text-[#0e0e0e] backdrop-blur rounded-[18px] px-4 py-2.5 text-[12px] font-medium flex items-start gap-2 leading-snug">
+                <Zap size={14} className="shrink-0 mt-px" />
+                <span>{p.impactMetric}</span>
               </div>
             )}
           </div>

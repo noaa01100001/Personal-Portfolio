@@ -1090,6 +1090,22 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       
       {
+        id: "project-fortunato",
+        title: "Fortunato — Coffee Roastery Management Platform",
+        tagline: "Web application to manage lots, roasting, inventory, pricing and subscriptions for a specialty coffee roastery.",
+        description: "Frontend of Fortunato Coffee Roaster's internal platform: green and roasted lots, roasting orders, warehouses, costing and pricing, and customer subscriptions.",
+        longDescription: "Fortunato is a management web application for a coffee roastery. It digitizes daily operations: green and roasted lot inventory per warehouse, roasting orders with their batches (output weight, shrinkage and Agtron), roast profiles, samples, bags and supplies, costing and tiered price lists, and customer subscriptions. It includes login, users and permission-based roles that determine which modules each person sees. I build the frontend and integrate with the backend API (Express, Prisma and PostgreSQL), and I document the issues I find for the backend team.",
+        category: "frontend",
+        tags: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","Clean Architecture","REST APIs"],
+        image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "A coffee roastery's operations in a single platform",
+        architectureHighlights: ["Vue 3 and Vite SPA with Pinia, Vue Router and vue-i18n (Spanish and English)","Modular, layered architecture (domain, application, infrastructure and presentation) with use cases and repositories","Role-based access control: routes and menus are filtered by the user's permissions","Unified API error handling and Peru-specific currency and date formats"],
+        keyFeatures: ["Green and roasted coffee inventory per warehouse","Roasting orders with batches, shrinkage and roast profiles","Costing, tiered pricing and customer subscriptions","User, role and permission management"],
+        challengesSolved: "Integrating the frontend with an evolving backend: validating every contract against the real API code and documenting the differences to keep the interface consistent."
+      },
+      {
         id: "project-4",
         title: "QA Test Automation & Verification — Mandü (Visma)",
         tagline: "Quality assurance strategies combining manual and automated testing with Cypress & Selenium.",
@@ -1304,6 +1320,17 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         companyUrl: "https://manduet.com"
       },
       {
+        id: "exp-fortunato",
+        role: "Frontend Developer",
+        company: "Fortunato Coffee Roaster",
+        location: "Lima, Peru",
+        period: "Oct 2026 — Present",
+        current: true,
+        description: "Frontend development of a management web platform for a specialty coffee roastery: inventory, roasting, costing and subscriptions.",
+        achievements: ["Built a Vue 3 SPA with Pinia, Vue Router and vue-i18n, organized by modules and layers (domain, application, infrastructure and presentation).","Implemented the lots and warehouses, roasting orders with batches and profiles, samples, bags, supplies, pricing and subscriptions modules.","Role- and permission-based access control that filters routes and menus per user.","Integrated with the REST API and documented backend inconsistencies for the responsible team."],
+        technologies: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","JavaScript","REST APIs","Clean Architecture"]
+      },
+      {
         id: "exp-2",
         role: "Specialty Barista",
         company: "Balicafé · Lumocafé · Alanya Repostería",
@@ -1496,6 +1523,22 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         challengesSolved: "Traduire une proposition technique complexe (IA, Blockchain, gestion d'urgences) en un message clair pour citoyens et autorités."
       },
       
+            {
+              id: "project-fortunato",
+              title: "Fortunato — Plateforme de Gestion pour Torréfaction de Café",
+              tagline: "Application web pour gérer les lots, la torréfaction, l'inventaire, les prix et les abonnements d'une torréfaction de café de spécialité.",
+              description: "Frontend de la plateforme interne de Fortunato Coffee Roaster : lots de café vert et torréfié, ordres de torréfaction, entrepôts, coûts et prix, et abonnements clients.",
+              longDescription: "Fortunato est une application web de gestion pour une torréfaction de café. Elle numérise l'activité quotidienne : l'inventaire des lots verts et torréfiés par entrepôt, les ordres de torréfaction avec leurs batchs (poids de sortie, perte et Agtron), les fiches de torréfaction, échantillons, sacs et fournitures, le calcul des coûts et la grille de prix par paliers, et les abonnements clients. Elle comprend connexion, utilisateurs et rôles avec permissions qui déterminent les modules visibles par chacun. Je développe le frontend et m'intègre à l'API du backend (Express, Prisma et PostgreSQL), en documentant les problèmes rencontrés pour l'équipe backend.",
+              category: "frontend",
+              tags: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","Clean Architecture","REST APIs"],
+              image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80",
+              featured: true,
+              year: "2026",
+              impactMetric: "Les opérations d'une torréfaction sur une seule plateforme",
+              architectureHighlights: ["SPA Vue 3 et Vite avec Pinia, Vue Router et vue-i18n (espagnol et anglais)","Architecture modulaire en couches (domaine, application, infrastructure et présentation) avec cas d'usage et dépôts","Contrôle d'accès par rôle : routes et menus filtrés selon les permissions de l'utilisateur","Gestion unifiée des erreurs de l'API et formats de monnaie et de dates pour le Pérou"],
+              keyFeatures: ["Inventaire de café vert et torréfié par entrepôt","Ordres de torréfaction avec batchs, perte et fiches de torréfaction","Coûts, prix par paliers et abonnements clients","Gestion des utilisateurs, rôles et permissions"],
+              challengesSolved: "Intégrer le frontend à un backend en évolution : valider chaque contrat avec le code réel de l'API et documenter les écarts pour garder l'interface cohérente."
+            },
             {
         id: "project-4",
         title: "QA Test Automation & Verification — Mandü (Visma)",
@@ -1710,6 +1753,17 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         ],
         technologies: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
         companyUrl: "https://manduet.com"
+      },
+      {
+        id: "exp-fortunato",
+        role: "Développeuse Frontend",
+        company: "Fortunato Coffee Roaster",
+        location: "Lima, Pérou",
+        period: "Oct 2026 — Présent",
+        current: true,
+        description: "Développement du frontend d'une plateforme web de gestion pour une torréfaction de café de spécialité : inventaire, torréfaction, coûts et abonnements.",
+        achievements: ["Développement d'une SPA Vue 3 avec Pinia, Vue Router et vue-i18n, organisée en modules et couches (domaine, application, infrastructure et présentation).","Implémentation des modules lots et entrepôts, ordres de torréfaction avec batchs et fiches, échantillons, sacs, fournitures, prix et abonnements.","Contrôle d'accès par rôle et permissions filtrant routes et menus selon l'utilisateur.","Intégration à l'API REST et documentation des incohérences du backend pour l'équipe responsable."],
+        technologies: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","JavaScript","REST APIs","Clean Architecture"]
       },
       {
         id: "exp-2",

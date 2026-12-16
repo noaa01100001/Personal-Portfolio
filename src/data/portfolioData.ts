@@ -92,7 +92,7 @@ export const initialPortfolioData: PortfolioData = {
         id: "phone",
         platform: "phone",
         label: "Teléfono / Contacto",
-        username: "+51 933 908 835 (Lima, Perú)",
+        username: "+51 933 908 835",
         url: "tel:+51933908835",
         description: "Contacto telefónico directo y mensajería profesional.",
         featured: true
@@ -137,6 +137,22 @@ export const initialPortfolioData: PortfolioData = {
       challengesSolved: "Traducir una propuesta técnica compleja (IA, Blockchain, gestión de emergencias) a un mensaje claro para ciudadanos y autoridades."
     },
     
+        {
+          id: "project-fortunato",
+          title: "Fortunato — Plataforma de Gestión para Tostaduría de Café",
+          tagline: "Aplicación web para gestionar lotes, tueste, inventario, precios y suscripciones de una tostaduría de café de especialidad.",
+          description: "Frontend de la plataforma interna de Fortunato Coffee Roaster: lotes de café verde y tostado, órdenes de tueste, almacenes, costeo y precios, y suscripciones de clientes.",
+          longDescription: "Fortunato es una aplicación web de gestión para una tostaduría de café. Digitaliza la operación diaria: el inventario de lotes verdes y tostados por almacén, las órdenes de tueste con sus batches (peso de salida, merma y Agtron), las fichas de tueste, muestras, bolsas e insumos, el costeo y la lista de precios por escala, y las suscripciones de clientes. Cuenta con inicio de sesión, usuarios y roles con permisos que determinan qué módulos ve cada persona. Yo desarrollo el frontend y me integro con la API del backend (Express, Prisma y PostgreSQL), además de documentar los problemas que encuentro para el equipo de backend.",
+          category: "frontend",
+          tags: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","Clean Architecture","REST APIs"],
+          image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80",
+          featured: true,
+          year: "2026",
+          impactMetric: "Operación de una tostaduría de café en una sola plataforma",
+          architectureHighlights: ["SPA en Vue 3 y Vite con Pinia, Vue Router y vue-i18n (español e inglés)","Arquitectura por módulos y capas (dominio, aplicación, infraestructura y presentación) con casos de uso y repositorios","Control de acceso por rol: las rutas y los menús se filtran según los permisos del usuario","Manejo unificado de errores de la API y formatos de moneda y fechas para Perú"],
+          keyFeatures: ["Inventario de café verde y tostado por almacén","Órdenes de tueste con batches, merma y fichas de tueste","Costeo, precios por escalas y suscripciones de clientes","Gestión de usuarios, roles y permisos"],
+          challengesSolved: "Integrar el frontend con un backend en evolución: validar cada contrato contra el código real de la API y documentar las diferencias para mantener la interfaz consistente."
+        },
         {
       id: "project-4",
       title: "QA Test Automation & Verification — Mandü (Visma)",
@@ -450,6 +466,17 @@ export const initialPortfolioData: PortfolioData = {
       ],
       technologies: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
       companyUrl: "https://manduet.com"
+    },
+    {
+      id: "exp-fortunato",
+      role: "Frontend Developer",
+      company: "Fortunato Coffee Roaster",
+      location: "Lima, Perú",
+      period: "Oct 2026 — Actualidad",
+      current: true,
+      description: "Desarrollo del frontend de una plataforma web de gestión para una tostaduría de café de especialidad: inventario, tueste, costeo y suscripciones.",
+      achievements: ["Desarrollo de una SPA en Vue 3 con Pinia, Vue Router y vue-i18n, organizada por módulos y capas (dominio, aplicación, infraestructura y presentación).","Implementación de los módulos de lotes y almacenes, órdenes de tueste con batches y fichas, muestras, bolsas, insumos, precios y suscripciones.","Control de acceso por rol y permisos que filtra rutas y menús según el usuario.","Integración con la API REST y documentación de inconsistencias del backend para el equipo responsable."],
+      technologies: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","JavaScript","REST APIs","Clean Architecture"]
     },
     {
       id: "exp-2",

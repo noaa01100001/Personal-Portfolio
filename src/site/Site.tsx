@@ -125,7 +125,7 @@ export const Site: React.FC = () => {
       ];
     }
     if (tab === 'experience')
-      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu', ...(/mand/i.test(e.company) ? { image: '/logos/mandu.jpg', fill: true } : {}) }));
+      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu', ...(/mand/i.test(e.company) ? { image: '/logos/mandu.jpg', fill: true } : /fortunato/i.test(e.company) ? { image: '/logos/fortunato.jpg', fill: true } : {}) }));
     return profile.coreValues.map((v) => ({ title: v.title, meta: '', body: v.description, icon: v.icon }));
   }, [tab, educations, experiences, profile.coreValues]);
 
