@@ -1,7 +1,7 @@
 // Estado de cámara/navegación compartido entre el DOM y la escena 3D (fuera de React para evitar re-renders por frame).
 export const ROOM_SIZE = 16;
 export const WALL_T = 0.5;
-export const HEIGHT = 6;
+export const HEIGHT = 9.5;
 const C = ROOM_SIZE / 2 + WALL_T; // 8.5
 
 // Plano 2x2: I (arriba-izq) · II (arriba-der) / IV (abajo-izq) · III (abajo-der). Recorrido en "U": I → II → III → IV
@@ -64,9 +64,9 @@ export const goPlan = () => {
   cam.view = -1;
   cam.panX = 0;
   cam.panZ = 0;
-  cam.dist = 50;
+  cam.dist = 54;
   cam.az = 0;
-  cam.pol = 0.5;
+  cam.pol = 0.32;
   emit();
 };
 

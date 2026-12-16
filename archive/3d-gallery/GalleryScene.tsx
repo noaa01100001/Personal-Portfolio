@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree, ThreeEvent } from '@react-three/fiber';
 import { useCursor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -6,7 +6,7 @@ import { PortfolioData, ProjectItem, SkillCategory } from '../types';
 import { GalleryStrings } from './strings';
 import { cam, goRoom, ROOM_CENTERS, ROOM_SIZE, WALL_T, HEIGHT, DOORS, Wall } from './nav';
 import {
-  makeTexture, textBoard, flow, parchment, ornament, damaskTexture, marbleFloor, ceilingTexture,
+  makeTexture, textBoard, flow, parchment, ornament, plasterTexture, stoneFloor, goldTexture, skyTexture, softShadowTexture,
   roomLabelTexture, F, GOLD, INK, CREAM, BURGUNDY, Block,
 } from './boards';
 
@@ -88,19 +88,84 @@ const useSafeTexture = (url: string, title: string, aspect: number) => {
 };
 
 /* ---------- materiales ---------- */
+let _gold: THREE.Texture | null = null;
+const getGold = () => (_gold ??= goldTexture());
+let _shadow: THREE.Texture | null = null;
+const getShadow = () => (_shadow ??= softShadowTexture());
+
 const Gold: React.FC<{ dark?: boolean }> = ({ dark }) => (
   <meshStandardMaterial
-    color={dark ? '#8a6420' : '#d2a93f'}
-    roughness={0.38}
-    metalness={0.35}
+    map={getGold()}
+    bumpMap={getGold()}
+    bumpScale={dark ? 1.2 : 2.2}
+    color={dark ? '#b08a3a' : '#ffffff'}
+    roughness={0.34}
+    metalness={0.4}
     emissive={dark ? '#2a1c04' : '#4d3606'}
-    emissiveIntensity={0.7}
+    emissiveIntensity={0.55}
   />
 );
 
+/* ---------- perlas decorativas en el perímetro de un marco ---------- */
+const Beads: React.FC<{ w: number; h: number; z: number }> = ({ w, h, z }) => {
+  const ref = useRef<THREE.InstancedMesh>(null!);
+  const pts = useMemo(() => {
+    const a: [number, number][] = [];
+    const nx = Math.max(2, Math.round(w / 0.2));
+    const ny = Math.max(2, Math.round(h / 0.2));
+    for (let i = 0; i <= nx; i++) {
+      const x = -w / 2 + (i * w) / nx;
+      a.push([x, h / 2], [x, -h / 2]);
+    }
+    for (let j = 1; j < ny; j++) {
+      const y = -h / 2 + (j * h) / ny;
+      a.push([-w / 2, y], [w / 2, y]);
+    }
+    return a;
+  }, [w, h]);
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    pts.forEach(([x, y], i) => {
+      m.makeTranslation(x, y, z);
+      ref.current.setMatrixAt(i, m);
+    });
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, [pts, z]);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, pts.length]}>
+      <sphereGeometry args={[0.05, 8, 6]} />
+      <Gold />
+    </instancedMesh>
+  );
+};
+
+/* ---------- lámpara de cuadro ---------- */
+const PictureLight: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+  <group position={[0, h / 2 + 1.4, 0]}>
+    <mesh position={[0, -0.05, 0.3]}>
+      <boxGeometry args={[0.08, 0.08, 0.6]} />
+      <Gold dark />
+    </mesh>
+    <mesh position={[0, 0, 0.62]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.07, 0.07, Math.min(w * 0.5, 2.8), 12]} />
+      <Gold />
+    </mesh>
+    <mesh position={[0, -0.06, 0.62]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.03, 0.03, Math.min(w * 0.46, 2.6), 8]} />
+      <meshBasicMaterial color="#fff3cf" toneMapped={false} />
+    </mesh>
+  </group>
+);
+
 /* ---------- marco dorado barroco ---------- */
-const GoldFrame: React.FC<{ w: number; h: number; art: React.ReactNode; crest?: boolean }> = ({ w, h, art, crest = true }) => (
+const GoldFrame: React.FC<{ w: number; h: number; art: React.ReactNode; crest?: boolean; light?: boolean }> = ({
+  w, h, art, crest = true, light = true,
+}) => (
   <group>
+    <mesh position={[0, 0, 0.012]}>
+      <planeGeometry args={[w + 1.9, h + 1.9]} />
+      <meshBasicMaterial map={getShadow()} transparent depthWrite={false} />
+    </mesh>
     <mesh position={[0, 0, 0.06]}>
       <boxGeometry args={[w + 0.72, h + 0.72, 0.12]} />
       <Gold />
@@ -113,6 +178,8 @@ const GoldFrame: React.FC<{ w: number; h: number; art: React.ReactNode; crest?: 
       <boxGeometry args={[w + 0.22, h + 0.22, 0.26]} />
       <Gold />
     </mesh>
+    <Beads w={w + 0.55} h={h + 0.55} z={0.145} />
+    <Beads w={w + 0.14} h={h + 0.14} z={0.285} />
     <mesh position={[0, 0, 0.292]}>
       <planeGeometry args={[w + 0.08, h + 0.08]} />
       <meshStandardMaterial color="#efe3c6" roughness={0.9} />
@@ -120,10 +187,16 @@ const GoldFrame: React.FC<{ w: number; h: number; art: React.ReactNode; crest?: 
     <group position={[0, 0, 0.297]}>{art}</group>
     {[-1, 1].flatMap((sx) =>
       [-1, 1].map((sy) => (
-        <mesh key={sx + ':' + sy} position={[sx * (w / 2 + 0.36), sy * (h / 2 + 0.36), 0.17]}>
-          <sphereGeometry args={[0.19, 16, 12]} />
-          <Gold />
-        </mesh>
+        <group key={sx + ':' + sy} position={[sx * (w / 2 + 0.36), sy * (h / 2 + 0.36), 0.17]}>
+          <mesh>
+            <sphereGeometry args={[0.19, 16, 12]} />
+            <Gold />
+          </mesh>
+          <mesh position={[sx * -0.02, sy * -0.02, 0.12]} scale={[1, 1, 0.5]}>
+            <sphereGeometry args={[0.11, 12, 10]} />
+            <Gold dark />
+          </mesh>
+        </group>
       )),
     )}
     {crest && (
@@ -144,6 +217,7 @@ const GoldFrame: React.FC<{ w: number; h: number; art: React.ReactNode; crest?: 
         </mesh>
       </group>
     )}
+    {light && <PictureLight w={w} h={h} />}
   </group>
 );
 
@@ -163,7 +237,7 @@ const Plaque: React.FC<{ w: number; h: number; tex: THREE.Texture; y: number }> 
 
 /* ---------- espejo ovalado dorado (decoración) ---------- */
 const Mirror: React.FC = () => (
-  <group position={[0, 3.3, 0]} scale={[1, 1.35, 1]}>
+  <group position={[0, 4.1, 0]} scale={[1.1, 1.5, 1]}>
     <mesh position={[0, 0, 0.05]}>
       <circleGeometry args={[1.55, 48]} />
       <Gold />
@@ -223,9 +297,9 @@ const makeWallGeometry = (door: boolean) => {
 
 /* ---------- Lámpara de araña ---------- */
 const Chandelier: React.FC = () => (
-  <group position={[0, HEIGHT - 2.0, 0]}>
-    <mesh position={[0, 1.0, 0]}>
-      <cylinderGeometry args={[0.025, 0.025, 1.8, 6]} />
+  <group position={[0, HEIGHT - 3.6, 0]}>
+    <mesh position={[0, 1.9, 0]}>
+      <cylinderGeometry args={[0.025, 0.025, 3.6, 6]} />
       <Gold dark />
     </mesh>
     <mesh>
@@ -259,7 +333,7 @@ const Chandelier: React.FC = () => (
         })}
       </group>
     ))}
-    <pointLight position={[0, -0.6, 0]} intensity={38} distance={26} decay={1.3} color="#ffd9a0" />
+    <pointLight position={[0, -0.6, 0]} intensity={55} distance={30} decay={1.3} color="#ffd9a0" />
   </group>
 );
 
@@ -302,18 +376,28 @@ const WallShell: React.FC<{
   return (
     <group position={[ROOM_CENTERS[here][0] + xf.p[0], 0, ROOM_CENTERS[here][1] + xf.p[1]]} rotation={[0, xf.r, 0]}>
       <mesh geometry={geo}>
-        <meshStandardMaterial map={damask} roughness={0.92} />
+        <meshStandardMaterial map={damask} roughness={0.95} />
       </mesh>
       {/* zócalo de madera + moldura dorada */}
       {wain.map(([x, w], i) => (
         <group key={i} position={[x, 0, 0]}>
-          <mesh position={[0, 0.55, 0.06]}>
-            <boxGeometry args={[w, 1.1, 0.12]} />
-            <meshStandardMaterial color="#3a2114" roughness={0.6} />
+          <mesh position={[0, 0.75, 0.06]}>
+            <boxGeometry args={[w, 1.5, 0.12]} />
+            <meshStandardMaterial color="#3a2114" roughness={0.55} />
           </mesh>
-          <mesh position={[0, 1.12, 0.09]}>
+          {Array.from({ length: Math.max(1, Math.floor(w / 1.7)) }).map((_, k, arr) => (
+            <mesh key={k} position={[-w / 2 + ((k + 0.5) * w) / arr.length, 0.75, 0.135]}>
+              <boxGeometry args={[(w / arr.length) * 0.82, 1.08, 0.03]} />
+              <meshStandardMaterial color="#4d2b19" roughness={0.45} />
+            </mesh>
+          ))}
+          <mesh position={[0, 1.54, 0.09]}>
             <boxGeometry args={[w, 0.1, 0.18]} />
             <Gold />
+          </mesh>
+          <mesh position={[0, 0.06, 0.09]}>
+            <boxGeometry args={[w, 0.12, 0.18]} />
+            <meshStandardMaterial color="#2a170d" roughness={0.6} />
           </mesh>
         </group>
       ))}
@@ -326,6 +410,11 @@ const WallShell: React.FC<{
         <boxGeometry args={[ROOM_SIZE, 0.08, 0.4]} />
         <Gold />
       </mesh>
+      <mesh position={[0, HEIGHT - 0.95, 0.12]}>
+        <boxGeometry args={[ROOM_SIZE, 0.3, 0.24]} />
+        <meshStandardMaterial color="#efe3d3" roughness={0.7} />
+      </mesh>
+      <Dentils y={HEIGHT - 0.72} />
       {door && (
         <group>
           <mesh position={[0, DOOR_STRAIGHT, 0.04]}>
@@ -369,15 +458,141 @@ const WallShell: React.FC<{
   );
 };
 
+const Dentils: React.FC<{ y: number }> = ({ y }) => {
+  const ref = useRef<THREE.InstancedMesh>(null!);
+  const n = 64;
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      m.makeTranslation(-HALF + 0.12 + (i * (ROOM_SIZE - 0.24)) / (n - 1), y, 0.28);
+      ref.current.setMatrixAt(i, m);
+    }
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, [y]);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, n]}>
+      <boxGeometry args={[0.12, 0.17, 0.1]} />
+      <meshStandardMaterial color="#f3e9d6" roughness={0.7} />
+    </instancedMesh>
+  );
+};
+
+const Plant: React.FC<{ x: number; z: number; s?: number }> = ({ x, z, s = 1 }) => (
+  <group position={[x, 0, z]} scale={s}>
+    <mesh position={[0, 0.35, 0]}>
+      <cylinderGeometry args={[0.38, 0.28, 0.7, 16]} />
+      <meshStandardMaterial color="#8a4b32" roughness={0.8} />
+    </mesh>
+    <mesh position={[0, 0.72, 0]}>
+      <cylinderGeometry args={[0.36, 0.36, 0.05, 16]} />
+      <meshStandardMaterial color="#2c1a10" />
+    </mesh>
+    {Array.from({ length: 11 }).map((_, i) => {
+      const a = (i / 11) * Math.PI * 2;
+      const tilt = 0.5 + (i % 3) * 0.22;
+      return (
+        <mesh key={i} position={[Math.cos(a) * 0.3, 1.3 + (i % 4) * 0.12, Math.sin(a) * 0.3]} rotation={[Math.sin(a) * tilt, 0, -Math.cos(a) * tilt]} scale={[0.22, 1, 0.07]}>
+          <sphereGeometry args={[0.5, 10, 8]} />
+          <meshStandardMaterial color={i % 2 ? '#2f6b3a' : '#3f8248'} roughness={0.7} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
+const OPEN = 11.4;
+const Skylight: React.FC = () => {
+  const bw = (ROOM_SIZE - OPEN) / 2;
+  const bands: [number, number, number, number][] = [
+    [0, -(OPEN / 2 + bw / 2), ROOM_SIZE, bw],
+    [0, OPEN / 2 + bw / 2, ROOM_SIZE, bw],
+    [-(OPEN / 2 + bw / 2), 0, bw, OPEN],
+    [OPEN / 2 + bw / 2, 0, bw, OPEN],
+  ];
+  const bars = [0, 1, 2, 3, 4].map((k) => -OPEN / 2 + (k * OPEN) / 4);
+  return (
+    <group>
+      {bands.map(([x, z, w, d], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <mesh position={[0, HEIGHT - 0.2, 0]}>
+            <boxGeometry args={[w, 0.4, d]} />
+            <meshStandardMaterial color="#f1e8da" roughness={0.9} />
+          </mesh>
+          {/* luces empotradas */}
+          {Array.from({ length: 4 }).map((_, k) => {
+            const long = w > d;
+            const off = -(long ? w : d) / 2 + ((k + 0.5) * (long ? w : d)) / 4;
+            return (
+              <group key={k} position={[long ? off : 0, HEIGHT - 0.41, long ? 0 : off]} rotation={[Math.PI / 2, 0, 0]}>
+                <mesh>
+                  <circleGeometry args={[0.2, 20]} />
+                  <meshBasicMaterial color="#fff3d0" toneMapped={false} />
+                </mesh>
+                <mesh position={[0, 0, -0.005]}>
+                  <ringGeometry args={[0.2, 0.28, 20]} />
+                  <Gold />
+                </mesh>
+              </group>
+            );
+          })}
+        </group>
+      ))}
+      {/* marco dorado del lucernario */}
+      {[
+        [0, -OPEN / 2, OPEN + 0.3, 0.16],
+        [0, OPEN / 2, OPEN + 0.3, 0.16],
+        [-OPEN / 2, 0, 0.16, OPEN],
+        [OPEN / 2, 0, 0.16, OPEN],
+      ].map(([x, z, w, d], i) => (
+        <mesh key={i} position={[x, HEIGHT - 0.44, z]}>
+          <boxGeometry args={[w, 0.12, d]} />
+          <Gold />
+        </mesh>
+      ))}
+      {/* vidrio */}
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, HEIGHT - 0.12, 0]}>
+        <planeGeometry args={[OPEN, OPEN]} />
+        <meshBasicMaterial color="#8cc4f5" transparent opacity={0.1} depthWrite={false} />
+      </mesh>
+      {/* perfiles de acero */}
+      {bars.map((v, k) => (
+        <group key={k}>
+          <mesh position={[v, HEIGHT - 0.2, 0]}>
+            <boxGeometry args={[0.16, 0.26, OPEN]} />
+            <meshStandardMaterial color="#1c2630" metalness={0.5} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, HEIGHT - 0.2, v]}>
+            <boxGeometry args={[OPEN, 0.26, 0.16]} />
+            <meshStandardMaterial color="#1c2630" metalness={0.5} roughness={0.4} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const Sky: React.FC = () => {
+  const tex = useMemo(skyTexture, []);
+  const ref = useRef<THREE.Mesh>(null!);
+  useFrame(() => {
+    ref.current.visible = cam.view >= 0;
+  });
+  return (
+    <mesh ref={ref} rotation={[Math.PI / 2, 0, 0]} position={[0, HEIGHT + 16, 0]}>
+      <planeGeometry args={[300, 300]} />
+      <meshBasicMaterial map={tex} toneMapped={false} />
+    </mesh>
+  );
+};
+
 const RoomShell: React.FC<{
   index: number;
   strings: GalleryStrings;
   fonts: number;
   damask: THREE.Texture;
-  floorTex: THREE.Texture;
-  ceilTex: THREE.Texture;
+  floorTex: { map: THREE.Texture; bump: THREE.Texture };
   geos: { door: THREE.BufferGeometry; plain: THREE.BufferGeometry };
-}> = ({ index, strings, fonts, damask, floorTex, ceilTex, geos }) => {
+}> = ({ index, strings, fonts, damask, floorTex, geos }) => {
   const [cx, cz] = ROOM_CENTERS[index];
   const ceilRef = useRef<THREE.Group>(null!);
   const labelRef = useRef<THREE.Mesh>(null!);
@@ -392,7 +607,7 @@ const RoomShell: React.FC<{
   );
   const { camera } = useThree();
   useFrame(() => {
-    ceilRef.current.visible = cam.view >= 0 || camera.position.y < 8;
+    ceilRef.current.visible = cam.view >= 0 || camera.position.y < HEIGHT - 1;
     labelRef.current.visible = cam.view < 0;
     hoverRef.current.visible = hover && cam.view < 0;
   });
@@ -416,7 +631,7 @@ const RoomShell: React.FC<{
         }}
       >
         <planeGeometry args={[ROOM_SIZE, ROOM_SIZE]} />
-        <meshStandardMaterial map={floorTex} roughness={0.25} metalness={0.15} />
+        <meshStandardMaterial map={floorTex.map} bumpMap={floorTex.bump} bumpScale={2.2} color="#cfc7b9" roughness={0.32} metalness={0.12} />
       </mesh>
       {/* alfombra circular */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, 0.012, cz]}>
@@ -457,13 +672,14 @@ const RoomShell: React.FC<{
         [-1, 1].map((sz) => <Pilaster key={sx + ':' + sz} x={cx + sx * (HALF + 0.05)} z={cz + sz * (HALF + 0.05)} />),
       )}
 
-      {/* techo + araña */}
+      {/* plantas */}
+      <Plant x={cx - 6.7} z={cz - 6.7} />
+      <Plant x={cx + 6.7} z={cz + 6.7} s={1.15} />
+
+      {/* techo de cristal + araña */}
       <group ref={ceilRef}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[cx, HEIGHT, cz]}>
-          <planeGeometry args={[ROOM_SIZE, ROOM_SIZE]} />
-          <meshStandardMaterial map={ceilTex} roughness={0.9} />
-        </mesh>
         <group position={[cx, 0, cz]}>
+          <Skylight />
           <Chandelier />
         </group>
       </group>
@@ -480,8 +696,8 @@ const ProjectPiece: React.FC<{
   strings: GalleryStrings;
   onSelect: (p: ProjectItem) => void;
 }> = ({ project, n, big, fonts, strings, onSelect }) => {
-  const W = big ? 6.0 : 4.8;
-  const H = big ? 3.6 : 3.0;
+  const W = big ? 6.6 : 5.2;
+  const H = big ? 4.0 : 3.4;
   const tex = useSafeTexture(project.image, project.title, W / H);
   const art = useRef<THREE.Group>(null!);
   const [hover, setHover] = useState(false);
@@ -532,7 +748,7 @@ const ProjectPiece: React.FC<{
     <group>
       <group
         ref={art}
-        position={[0, 3.55, 0]}
+        position={[0, 4.25, 0]}
         onPointerOver={(e: ThreeEvent<PointerEvent>) => {
           if (cam.view < 0) return;
           e.stopPropagation();
@@ -561,8 +777,8 @@ const ProjectPiece: React.FC<{
   );
 };
 
-const TextBoard: React.FC<{ tex: THREE.Texture; w?: number; h?: number }> = ({ tex, w = 5.2, h = 3.9 }) => (
-  <group position={[0, 3.35, 0]}>
+const TextBoard: React.FC<{ tex: THREE.Texture; w?: number; h?: number }> = ({ tex, w = 5.6, h = 4.2 }) => (
+  <group position={[0, 4.1, 0]}>
     <GoldFrame
       w={w}
       h={h}
@@ -814,13 +1030,13 @@ const Content: React.FC<SceneProps & { fonts: number }> = ({ data, strings, onSe
     <>
       {/* SALA I — Presentación */}
       <Slot room={0} wall="N" slot="c">
-        <group position={[0, 3.2, 0]}>
+        <group position={[0, 4.35, 0]}>
           <GoldFrame
-            w={11}
-            h={3.6}
+            w={12.4}
+            h={4.06}
             art={
               <mesh>
-                <planeGeometry args={[11, 3.6]} />
+                <planeGeometry args={[12.4, 4.06]} />
                 <meshStandardMaterial map={T.title} roughness={0.8} />
               </mesh>
             }
@@ -828,7 +1044,7 @@ const Content: React.FC<SceneProps & { fonts: number }> = ({ data, strings, onSe
         </group>
       </Slot>
       <Slot room={0} wall="W" slot={0}>
-        <group position={[0, 3.3, 0]} scale={[1.5, 1.75, 1]}>
+        <group position={[0, 4.1, 0]} scale={[1.65, 1.95, 1]}>
           <mesh position={[0, 0, 0.05]}>
             <circleGeometry args={[1.2, 56]} />
             <Gold />
@@ -846,7 +1062,7 @@ const Content: React.FC<SceneProps & { fonts: number }> = ({ data, strings, onSe
             <meshStandardMaterial map={portrait} roughness={0.5} emissive="#ffffff" emissiveMap={portrait} emissiveIntensity={0.1} />
           </mesh>
         </group>
-        <mesh position={[0, 5.4, 0.1]}>
+        <mesh position={[0, 6.5, 0.1]}>
           <sphereGeometry args={[0.22, 16, 12]} />
           <Gold />
         </mesh>
@@ -862,12 +1078,12 @@ const Content: React.FC<SceneProps & { fonts: number }> = ({ data, strings, onSe
       </Slot>
       <Slot room={0} wall="E" slot={0}>
         <group>
-          <mesh position={[0, 5.2, 0.02]}>
+          <mesh position={[0, 6.15, 0.02]}>
             <planeGeometry args={[5.4, 0.7]} />
             <meshBasicMaterial map={socialsHead} transparent />
           </mesh>
           {profile.socialLinks.slice(0, 4).map((l, i) => (
-            <SocialPlaque key={l.id} tex={socials[i]} y={4.2 - i * 1.0} onClick={open(l.url)} />
+            <SocialPlaque key={l.id} tex={socials[i]} y={5.1 - i * 1.15} onClick={open(l.url)} />
           ))}
         </group>
       </Slot>
@@ -971,7 +1187,7 @@ const Rig: React.FC = () => {
         cam.oz = clampO(cam.oz + Math.sin(cam.yaw) * dx * k - Math.cos(cam.yaw) * dy * k);
       } else {
         cam.yaw -= dx * 0.0045;
-        cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * 0.003, -0.6, 0.6);
+        cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * 0.003, -0.6, 1.05);
       }
     };
     const pu = () => {
@@ -1056,7 +1272,7 @@ const Rig: React.FC = () => {
         persp.fov = gfov;
       } else {
         // vuelo de entrada: desde el plano general hacia la sala I
-        cp.current.set(0, Math.cos(0.5) * 50, Math.sin(0.5) * 50);
+        cp.current.set(0, Math.cos(0.32) * 54, Math.sin(0.32) * 54);
         tmp.position.copy(cp.current);
         tmp.lookAt(0, 0, 0);
         cq.current.copy(tmp.quaternion);
@@ -1077,9 +1293,8 @@ const Rig: React.FC = () => {
 
 export const GalleryScene: React.FC<SceneProps> = ({ data, strings, onSelect }) => {
   const fonts = useFontsReady();
-  const damask = useMemo(damaskTexture, []);
-  const floorTex = useMemo(marbleFloor, []);
-  const ceilTex = useMemo(ceilingTexture, []);
+  const damask = useMemo(plasterTexture, []);
+  const floorTex = useMemo(stoneFloor, []);
   const geos = useMemo(() => ({ door: makeWallGeometry(true), plain: makeWallGeometry(false) }), []);
   return (
     <Canvas
@@ -1090,15 +1305,17 @@ export const GalleryScene: React.FC<SceneProps> = ({ data, strings, onSelect }) 
       style={{ position: 'fixed', inset: 0 }}
     >
       <color attach="background" args={['#150809']} />
-      <ambientLight intensity={0.5} />
-      <hemisphereLight args={['#ffe8c4', '#7a4a2a', 0.45]} />
+      <ambientLight intensity={0.55} />
+      <hemisphereLight args={['#dcecff', '#b8997e', 0.7]} />
+      <directionalLight position={[6, 40, 10]} intensity={1.0} color="#fff3dc" />
+      <Sky />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 0]}>
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial color="#1d0e0f" roughness={1} />
       </mesh>
       <Suspense fallback={null}>
         {[0, 1, 2, 3].map((i) => (
-          <RoomShell key={i} index={i} strings={strings} fonts={fonts} damask={damask} floorTex={floorTex} ceilTex={ceilTex} geos={geos} />
+          <RoomShell key={i} index={i} strings={strings} fonts={fonts} damask={damask} floorTex={floorTex} geos={geos} />
         ))}
         <Content data={data} strings={strings} onSelect={onSelect} fonts={fonts} />
       </Suspense>

@@ -257,3 +257,217 @@ export const roomLabelTexture = (roman: string, name: string) =>
     g.fillText(name.toUpperCase(), 512, 360);
     ornament(g, 512, 410, 280, 'rgba(201,162,74,0.9)');
   });
+
+/* ======================= Texturas detalladas ======================= */
+
+// Yeso rosado con nubes de color, grano y damasco tono sobre tono
+export const plasterTexture = () => {
+  const S = 1024;
+  const t = makeTexture(S, S, (g) => {
+    g.fillStyle = '#d8b2a1';
+    g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * S;
+      const y = Math.random() * S;
+      const r = 80 + Math.random() * 240;
+      const light = Math.random() > 0.5;
+      for (const dx of [-S, 0, S])
+        for (const dy of [-S, 0, S]) {
+          const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+          gr.addColorStop(0, light ? 'rgba(255,236,226,0.11)' : 'rgba(120,70,60,0.09)');
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = gr;
+          g.fillRect(x + dx - r, y + dy - r, r * 2, r * 2);
+        }
+    }
+    for (let i = 0; i < 12000; i++) {
+      g.fillStyle = `rgba(${Math.random() > 0.5 ? '255,242,232' : '92,52,42'},${Math.random() * 0.07})`;
+      g.fillRect(Math.random() * S, Math.random() * S, 1 + Math.random() * 3, 1 + Math.random() * 3);
+    }
+    // damasco sutil
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 4; j++) {
+        const cx = (128 + i * 256 + (j % 2) * 128) % S;
+        const cy = 128 + j * 256;
+        g.save();
+        g.translate(cx, cy);
+        g.fillStyle = 'rgba(255,240,232,0.075)';
+        g.beginPath();
+        g.moveTo(0, -95);
+        g.bezierCurveTo(56, -55, 56, -8, 0, 32);
+        g.bezierCurveTo(-56, -8, -56, -55, 0, -95);
+        g.fill();
+        g.strokeStyle = 'rgba(255,240,232,0.1)';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(0, 32);
+        g.bezierCurveTo(46, 54, 70, 88, 40, 110);
+        g.moveTo(0, 32);
+        g.bezierCurveTo(-46, 54, -70, 88, -40, 110);
+        g.stroke();
+        g.restore();
+      }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1 / 4, 1 / 4);
+  return t;
+};
+
+// Suelo de piedra con taracea geométrica (rombos), vetas y juntas
+export const stoneFloor = () => {
+  const S = 256;
+  const N = 4;
+  const W = S * N;
+  const map = makeTexture(W, W, (g) => {
+    for (let r = 0; r < N; r++)
+      for (let c = 0; c < N; c++) {
+        const x = c * S;
+        const y = r * S;
+        const alt = (r + c) % 2 === 0;
+        g.fillStyle = alt ? '#eadfca' : '#d8cab0';
+        g.fillRect(x, y, S, S);
+        for (let k = 0; k < 420; k++) {
+          g.fillStyle = `rgba(${Math.random() > 0.5 ? '255,250,238' : '110,92,70'},${Math.random() * 0.07})`;
+          g.fillRect(x + Math.random() * S, y + Math.random() * S, 1 + Math.random() * 3, 1 + Math.random() * 2);
+        }
+        for (let k = 0; k < 5; k++) {
+          g.strokeStyle = `rgba(105,88,68,${0.08 + Math.random() * 0.12})`;
+          g.lineWidth = 1 + Math.random() * 1.5;
+          const x0 = x + Math.random() * S;
+          const y0 = y + Math.random() * S;
+          g.beginPath();
+          g.moveTo(x0, y0);
+          g.bezierCurveTo(x0 + 50, y0 + 30, x0 - 40, y0 + 90, x0 + 30, y0 + 160);
+          g.stroke();
+        }
+        g.save();
+        g.beginPath();
+        g.rect(x, y, S, S);
+        g.clip();
+        g.translate(x + S / 2, y + S / 2);
+        g.rotate(Math.PI / 4);
+        const d = S * 0.34;
+        g.fillStyle = alt ? '#b7a47f' : '#c8b891';
+        g.fillRect(-d, -d, d * 2, d * 2);
+        g.strokeStyle = '#6a5740';
+        g.lineWidth = 4;
+        g.strokeRect(-d, -d, d * 2, d * 2);
+        g.strokeStyle = '#9a8460';
+        g.lineWidth = 2;
+        g.strokeRect(-d * 0.72, -d * 0.72, d * 1.44, d * 1.44);
+        g.fillStyle = '#7a6548';
+        g.fillRect(-d * 0.22, -d * 0.22, d * 0.44, d * 0.44);
+        g.restore();
+        g.fillStyle = '#85704f';
+        for (const [cx, cy] of [[x, y], [x + S, y], [x, y + S], [x + S, y + S]]) {
+          g.save();
+          g.translate(cx, cy);
+          g.rotate(Math.PI / 4);
+          g.fillRect(-12, -12, 24, 24);
+          g.restore();
+        }
+        g.strokeStyle = '#a69573';
+        g.lineWidth = 5;
+        g.strokeRect(x + 2.5, y + 2.5, S - 5, S - 5);
+      }
+  });
+  const bump = makeTexture(W, W, (g) => {
+    g.fillStyle = '#bdbdbd';
+    g.fillRect(0, 0, W, W);
+    for (let r = 0; r < N; r++)
+      for (let c = 0; c < N; c++) {
+        const x = c * S;
+        const y = r * S;
+        g.strokeStyle = '#000';
+        g.lineWidth = 8;
+        g.strokeRect(x + 4, y + 4, S - 8, S - 8);
+        g.save();
+        g.translate(x + S / 2, y + S / 2);
+        g.rotate(Math.PI / 4);
+        const d = S * 0.34;
+        g.strokeStyle = '#555';
+        g.lineWidth = 5;
+        g.strokeRect(-d, -d, d * 2, d * 2);
+        g.restore();
+      }
+  });
+  bump.colorSpace = THREE.NoColorSpace;
+  for (const t of [map, bump]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(2, 2); // 8 unidades por repetición → baldosas de 2
+  }
+  return { map, bump };
+};
+
+export const goldTexture = () => {
+  const t = makeTexture(256, 256, (g) => {
+    const gr = g.createLinearGradient(0, 0, 256, 256);
+    gr.addColorStop(0, '#f8e08c');
+    gr.addColorStop(0.35, '#c99a35');
+    gr.addColorStop(0.62, '#f0d072');
+    gr.addColorStop(1, '#a87c24');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 256, 256);
+    for (let row = 0; row < 4; row++)
+      for (let i = 0; i < 4; i++) {
+        const cx = 32 + i * 64;
+        const cy = 32 + row * 64;
+        const flip = (i + row) % 2 === 0 ? 1 : -1;
+        g.strokeStyle = 'rgba(105,70,14,0.6)';
+        g.lineWidth = 5;
+        g.beginPath();
+        g.arc(cx, cy, 22, flip > 0 ? 0 : Math.PI, flip > 0 ? Math.PI * 1.5 : Math.PI * 2.5);
+        g.stroke();
+        g.strokeStyle = 'rgba(255,246,196,0.55)';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(cx - 2, cy - 2, 22, flip > 0 ? 0 : Math.PI, flip > 0 ? Math.PI * 1.5 : Math.PI * 2.5);
+        g.stroke();
+        g.fillStyle = 'rgba(105,70,14,0.55)';
+        g.beginPath();
+        g.arc(cx, cy, 5, 0, Math.PI * 2);
+        g.fill();
+      }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+};
+
+export const skyTexture = () => {
+  const t = makeTexture(1024, 1024, (g) => {
+    const gr = g.createLinearGradient(0, 0, 0, 1024);
+    gr.addColorStop(0, '#1d6fcf');
+    gr.addColorStop(1, '#6fb4ee');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 130; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      const r = 50 + Math.random() * 130;
+      for (const dx of [-1024, 0, 1024])
+        for (const dy of [-1024, 0, 1024]) {
+          g.save();
+          g.translate(x + dx, y + dy);
+          g.scale(1.8, 1);
+          const cg = g.createRadialGradient(0, 0, 0, 0, 0, r);
+          cg.addColorStop(0, 'rgba(255,255,255,0.32)');
+          cg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = cg;
+          g.fillRect(-r, -r, r * 2, r * 2);
+          g.restore();
+        }
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(5, 5);
+  return t;
+};
+
+export const softShadowTexture = () =>
+  makeTexture(128, 128, (g) => {
+    const gr = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(20,6,6,0.75)');
+    gr.addColorStop(1, 'rgba(20,6,6,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 128, 128);
+  });
