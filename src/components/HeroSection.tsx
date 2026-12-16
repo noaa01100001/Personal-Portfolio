@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
   // Splitting name for dramatic editorial styling
   const nameParts = profile.name.split(' ');
   const firstName = nameParts[0] || 'AINHOA';
-  const lastName = nameParts.slice(1).join(' ') || 'CASTILLO GARAY';
+  const lastName = 'CASTILLO GARAY';
 
   return (
     <section

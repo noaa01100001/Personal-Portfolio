@@ -1,51 +1,53 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  --font-serif: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
 @layer base {
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: #ffffff;
+    color: #0e0e0e;
+    -webkit-font-smoothing: antialiased;
   }
-  
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .font-serif {
-    font-family: 'Instrument Serif', Georgia, serif;
-  }
-
-  .font-display {
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
-  }
+  .font-display { font-weight: 400; }
 }
 
-/* Custom Editorial subtle scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
-::-webkit-scrollbar-track {
-  background: #050505;
-}
+::selection { background: #0e0e0e; color: #fff; }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 2px;
+/* Scroll discreto y semi invisible para los modales */
+.soft-scroll { scrollbar-width: thin; scrollbar-color: rgba(14, 14, 14, 0.18) transparent; }
+.soft-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; }
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 14, 14, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.2s;
 }
+.soft-scroll:hover::-webkit-scrollbar-thumb { background: rgba(14, 14, 14, 0.38); background-clip: content-box; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #9E1B38;
+/* Tema del sitio: claro por defecto, oscuro con data-site-theme="dark" en <html> */
+:root {
+  --paper: #ffffff; --ink: #0e0e0e;
+  --blue: #cfe3f5; --yellow: #fdf3bf; --peach: #fcbf9b; --pink: #fdd7e4;
+  --block: #0e0e0e; --btn: #0e0e0e; --btn-text: #ffffff;
+  --ink-15: rgba(14,14,14,.15); --ink-40: rgba(14,14,14,.4); --ink-60: rgba(14,14,14,.6); --ink-70: rgba(14,14,14,.7);
 }
-
-/* Light mode adjustments */
-.light ::-webkit-scrollbar-track {
-  background: #FAFAFA;
+html[data-site-theme="dark"] {
+  --paper: #0b0b0c; --ink: #f3efe8;
+  --blue: #16212c; --yellow: #222010; --peach: #2d1c12; --pink: #2b1721;
+  --block: #17171a; --btn: #f3efe8; --btn-text: #0e0e0e;
+  --ink-15: rgba(243,239,232,.15); --ink-40: rgba(243,239,232,.4); --ink-60: rgba(243,239,232,.6); --ink-70: rgba(243,239,232,.7);
+  color-scheme: dark;
 }
-
-.light ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-}
-
-.light ::-webkit-scrollbar-thumb:hover {
-  background: #800020;
-}
+body { background: var(--paper); color: var(--ink); transition: background-color .3s, color .3s; }

@@ -162,6 +162,7 @@ export interface TranslationStrings {
     stackComponents: string;
     dismiss: string;
     closeAria: string;
+    visit: string;
   };
   resumeModal: {
     specCv: string;
@@ -249,7 +250,7 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPEC // QA & SOFTWARE ENGINEERING",
       title1: "CALIDAD, ARQUITECTURA",
       title2: "& DESARROLLO DE SOFTWARE",
-      role: "QA Trainee en Mandü (Grupo Visma) · Estudiante de 8vo ciclo UPC (Décimo Superior)",
+      role: "QA Trainee en Mandü (Grupo Visma) · Estudiante de 9no ciclo UPC (Décimo Superior)",
       bioLead: "Aseguramiento riguroso de calidad mediante pruebas manuales y automatización con Cypress & Selenium, respaldado por experiencia sólida en desarrollo frontend y backend con Clean Architecture y DDD.",
       exploreProjects: "EXPLORAR PROYECTOS",
       viewResume: "VER CURRÍCULUM",
@@ -258,15 +259,15 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "DISPONIBLE",
       location: "LIMA, PERÚ · UTC-5",
       stats: {
-        academicsLabel: "8vo Ciclo · Décimo Superior",
+        academicsLabel: "9no Ciclo · Décimo Superior",
         academicsValue: "Top 10%",
         academicsSub: "Ingeniería de Software UPC",
         specializationsLabel: "Especializaciones",
-        specializationsValue: "8+",
+        specializationsValue: "6+",
         specializationsSub: "Scrum Master, GCP & Python",
         projectsLabel: "Proyectos Clave",
         projectsValue: "5+",
-        projectsSub: "Grotix, Livria, VolunTrack, Raves, y más",
+        projectsSub: "AuxIA, Grotix, Livria, VolunTrack, Raves, y más",
         languagesLabel: "Idiomas",
         languagesValue: "3",
         languagesSub: "Español, Inglés, Francés"
@@ -284,14 +285,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "CREDENTIALS & DESTACADOS",
       credentials: [
         "QA Trainee en Mandü (Grupo Visma): diseño de casos de prueba y automatización con Cypress & Selenium.",
-        "Estudiante de 8vo ciclo y Décimo Superior (Top 10%) en Ingeniería de Software — Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "Estudiante de 9no ciclo y Décimo Superior (Top 10%) en Ingeniería de Software — Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Desarrolladora multiplataforma en Flutter, Jetpack Compose, Vue 3 y Angular bajo Clean Architecture & DDD.",
         "Certificaciones y especializaciones en Scrum Master (LearnQuest), Machine Learning on Google Cloud, Python y Gestión Ágil."
       ],
       pillars: [
         {
           title: "Aseguramiento & Rigor QA",
-          description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress y Selenium para garantizar software libre de defectos y regresiones.",
+          description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress, Selenium y Playwright para garantizar software libre de defectos y regresiones.",
           icon: "ShieldCheck"
         },
         {
@@ -412,7 +413,8 @@ export const translations: Record<Language, TranslationStrings> = {
       engineeringChallenge: "DESAFÍO TÉCNICO & RESOLUCIÓN",
       stackComponents: "COMPONENTES DEL STACK",
       dismiss: "CERRAR DOSSIER",
-      closeAria: "Cerrar ventana modal"
+      closeAria: "Cerrar ventana modal",
+      visit: "VISITAR"
     },
     resumeModal: {
       specCv: "ESPECIFICACIÓN // CV",
@@ -499,8 +501,8 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPEC // QA & SOFTWARE ENGINEERING",
       title1: "QUALITY, ARCHITECTURE",
       title2: "& SOFTWARE DEVELOPMENT",
-      role: "QA Trainee at Mandü (Visma Group) · 8th Semester Software Engineering Student (Top 10% at UPC)",
-      bioLead: "Rigorous quality assurance combining manual testing & automation with Cypress and Selenium, backed by prior experience as a frontend and backend developer applying Clean Architecture, SOLID, and DDD.",
+      role: "QA Trainee at Mandü (Visma Group) · 9th Semester Software Engineering Student (Top 10% at UPC)",
+      bioLead: "Rigorous quality assurance combining manual testing & automation with Cypress, Selenium and Playwright, backed by prior experience as a frontend and backend developer applying Clean Architecture, SOLID, and DDD.",
       exploreProjects: "EXPLORE PROJECTS",
       viewResume: "VIEW RESUME",
       getInTouch: "DIRECT INQUIRY",
@@ -508,15 +510,15 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "AVAILABLE",
       location: "LIMA, PERU · UTC-5",
       stats: {
-        academicsLabel: "8th Semester · Top 10%",
+        academicsLabel: "9th Semester · Top 10%",
         academicsValue: "Top 10%",
         academicsSub: "UPC Software Engineering",
         specializationsLabel: "Specializations",
-        specializationsValue: "8+",
+        specializationsValue: "6+",
         specializationsSub: "Scrum Master, GCP & Python",
         projectsLabel: "Key Projects",
         projectsValue: "5+",
-        projectsSub: "Grotix, Livria, VolunTrack, Raves, & more",
+        projectsSub: "AuxIA, Grotix, Livria, VolunTrack, Raves, & more",
         languagesLabel: "Languages",
         languagesValue: "3",
         languagesSub: "Spanish, English, French"
@@ -534,14 +536,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "KEY CREDENTIALS & HIGHLIGHTS",
       credentials: [
         "QA Trainee at Mandü (Visma Group): manual test case design, execution, and test automation with Cypress & Selenium.",
-        "8th-semester Software Engineering student ranked in the Top 10% (Décimo Superior) at Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "9th-semester Software Engineering student ranked in the Top 10% (Décimo Superior) at Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Multiplatform developer with Flutter, Jetpack Compose, Vue 3, and Angular adhering to Clean Architecture & DDD.",
         "Certifications in Scrum Master (LearnQuest), Machine Learning on Google Cloud, Python, and Agile Project Management."
       ],
       pillars: [
         {
           title: "QA Rigor & Quality Assurance",
-          description: "Designing and executing comprehensive test cases, regression suites, and automated testing with Cypress and Selenium to ensure defect-free software.",
+          description: "Designing and executing comprehensive test cases, regression suites, and automated testing with Cypress, Selenium and Playwright to ensure defect-free software.",
           icon: "ShieldCheck"
         },
         {
@@ -662,7 +664,8 @@ export const translations: Record<Language, TranslationStrings> = {
       engineeringChallenge: "ENGINEERING CHALLENGE & RESOLUTION",
       stackComponents: "STACK COMPONENTS",
       dismiss: "DISMISS DOSSIER",
-      closeAria: "Close modal"
+      closeAria: "Close modal",
+      visit: "VISIT"
     },
     resumeModal: {
       specCv: "SPECIFICATION // CV",
@@ -749,7 +752,7 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPÉCIFICATION // QA & GÉNIE LOGICIEL",
       title1: "QUALITÉ, ARCHITECTURE",
       title2: "& DÉVELOPPEMENT LOGICIEL",
-      role: "QA Trainee chez Mandü (Groupe Visma) · Étudiante en 8e cycle UPC (Top 10% Décimo Superior)",
+      role: "QA Trainee chez Mandü (Groupe Visma) · Étudiante en 9e cycle UPC (Top 10% Décimo Superior)",
       bioLead: "Assurance qualité rigoureuse alliant tests manuels et automatisation avec Cypress & Selenium, étayée par une solide expérience en développement frontend et backend sous Clean Architecture et DDD.",
       exploreProjects: "EXPLORER LES PROJETS",
       viewResume: "VOIR LE CV",
@@ -758,15 +761,15 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "DISPONIBLE",
       location: "LIMA, PÉROU · UTC-5",
       stats: {
-        academicsLabel: "8e Semestre · Top 10%",
+        academicsLabel: "9e Semestre · Top 10%",
         academicsValue: "Top 10%",
         academicsSub: "Génie Logiciel UPC",
         specializationsLabel: "Spécialisations",
-        specializationsValue: "8+",
+        specializationsValue: "6+",
         specializationsSub: "Scrum Master, GCP & Python",
         projectsLabel: "Projets Clés",
         projectsValue: "5+",
-        projectsSub: "Grotix, Livria, VolunTrack, Raves, etc.",
+        projectsSub: "AuxIA, Grotix, Livria, VolunTrack, Raves, etc.",
         languagesLabel: "Langues",
         languagesValue: "3",
         languagesSub: "Espagnol, Anglais, Français"
@@ -784,14 +787,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "QUALIFICATIONS & POINTS FORTS",
       credentials: [
         "QA Trainee chez Mandü (Groupe Visma) : conception de cas de test et automatisation avec Cypress & Selenium.",
-        "Étudiante en 8e cycle classée dans le Top 10% (Décimo Superior) en Génie Logiciel — Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "Étudiante en 9e cycle classée dans le Top 10% (Décimo Superior) en Génie Logiciel — Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Développeuse multiplateforme en Flutter, Jetpack Compose, Vue 3 et Angular sous Clean Architecture & DDD.",
         "Certifications et spécialisations en Scrum Master (LearnQuest), Machine Learning sur Google Cloud, Python et gestion agile."
       ],
       pillars: [
         {
           title: "Assurance Qualité & Rigueur QA",
-          description: "Conception et exécution de cas de tests manuels et automatisés avec Cypress et Selenium pour garantir un logiciel sans défauts ni régressions.",
+          description: "Conception et exécution de cas de tests manuels et automatisés avec Cypress, Selenium et Playwright pour garantir un logiciel sans défauts ni régressions.",
           icon: "ShieldCheck"
         },
         {
@@ -912,7 +915,8 @@ export const translations: Record<Language, TranslationStrings> = {
       engineeringChallenge: "DÉFI TECHNIQUE & RÉSOLUTION",
       stackComponents: "COMPOSANTS DU STACK",
       dismiss: "FERMER LE DOSSIER",
-      closeAria: "Fermer la fenêtre modale"
+      closeAria: "Fermer la fenêtre modale",
+      visit: "VISITER"
     },
     resumeModal: {
       specCv: "SPÉCIFICATION // CV",
@@ -990,21 +994,21 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       name: "Ainhoa Castillo Garay",
       pronouns: "she/her",
       role: "QA Trainee & Software Engineering Student",
-      headline: "QA Trainee at Mandü (Visma Group) and 8th-semester Software Engineering student (Top 10% at UPC). Specializing in quality assurance, test automation, and multiplatform software engineering.",
+      headline: "QA Trainee at Mandü (Visma Group) and 9th-semester Software Engineering student (Top 10% at UPC). Specializing in quality assurance, test automation, and multiplatform software engineering.",
       location: "Lima, Peru",
       availability: "Available for Software Engineering opportunities",
       email: "ainhoa.c.garay@gmail.com",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
       bioParagraphs: [
-        "8th-semester Software Engineering student at Universidad Peruana de Ciencias Aplicadas (UPC), ranked in the Top 10% (Décimo Superior), currently working as a QA Trainee at Mandü (a Visma group company).",
-        "In my day-to-day work, I combine quality assurance—designing and executing manual and automated test cases with Cypress and Selenium, and managing defects in Jira—with previous experience as a developer. I worked with Vue.js, Angular, and Flutter on frontend, and with C#, Java, and Node.js on backend, always applying SOLID principles, DDD, and agile methodologies like Scrum.",
+        "9th-semester Software Engineering student at Universidad Peruana de Ciencias Aplicadas (UPC), ranked in the Top 10% (Décimo Superior), currently working as a QA Trainee at Mandü (a Visma group company).",
+        "In my day-to-day work, I combine quality assurance—designing and executing manual and automated test cases with Cypress, Selenium and Playwright, and managing defects in Jira—with previous experience as a developer. I worked with Vue.js, Angular, and Flutter on frontend, and with C#, Java, and Node.js on backend, always applying SOLID principles, DDD, and agile methodologies like Scrum.",
         "This hybrid profile between development and quality enables me to understand the complete software development lifecycle and contribute a critical, analytical, detail-oriented perspective across every stage of testing.",
         "Parallel to my studies, I worked as a Specialty Barista, where I honed technical precision, analytical reasoning under pressure, and effective communication with diverse teams. These are skills I directly apply today to software testing and collaborative problem-solving in multidisciplinary environments."
       ],
       coreValues: [
         {
           title: "QA Rigor & Quality Assurance",
-          description: "Designing and executing manual and automated test suites with Cypress and Selenium to guarantee defect-free software without regressions.",
+          description: "Designing and executing manual and automated test suites with Cypress, Selenium and Playwright to guarantee defect-free software without regressions.",
           icon: "ShieldCheck"
         },
         {
@@ -1025,19 +1029,19 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       ],
       stats: [
         {
-          label: "8th Semester · Top 10%",
+          label: "9th Semester · Top 10%",
           value: "Top 10%",
           sublabel: "UPC Software Engineering"
         },
         {
           label: "Specializations",
-          value: "8+",
+          value: "6+",
           sublabel: "Scrum Master, GCP & Python"
         },
         {
           label: "Key Projects",
           value: "5+",
-          sublabel: "Grotix, Livria, VolunTrack, Raves, & more"
+          sublabel: "AuxIA, Grotix, Livria, VolunTrack, Raves, & more"
         },
         {
           label: "Languages",
@@ -1049,8 +1053,89 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     },
     projects: [
       {
+        id: "project-waqta-auxia-fullstack",
+        title: "Waqta Labs - AuxIA — Emergency Management with AI & Blockchain",
+        tagline: "Platform to prioritize affected zones, distribute limited resources and verify every delivery during disasters in Peru.",
+        description: "AuxIA (Intelligent Relief) prioritizes zones hit by emergencies using AI, recommends distribution based on real inventory and records each delivery with verifiable Blockchain evidence.",
+        longDescription: "AuxIA is the product of Waqta Labs, a startup applying Artificial Intelligence and Blockchain to high-impact social problems. It addresses how to prioritize, distribute and trace humanitarian aid when field information is fragmented and resources are limited. It processes natural-language reports, computes an urgency score per zone, recommends a distribution capped by available stock and requires human approval before execution. Every delivery is backed by a Blockchain hash, without storing sensitive personal data. Project for the Emerging Software Architectures course (UPC, 2026).",
+        category: "fullstack",
+        tags: ["Java & Spring Boot","Python & FastAPI","Flutter","React & Vite","Solidity & Hardhat","PostgreSQL (Neon)","Azure","Domain-Driven Design"],
+        image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "AI-driven prioritization and Blockchain-verifiable deliveries",
+        liveUrl: "https://site-two-mu-26.vercel.app",
+        githubUrl: "https://github.com/orgs/Waqta-Labs/repositories",
+        architectureHighlights: ["Backend API in Java 21 and Spring Boot, with Swagger/OpenAPI, deployed on Azure App Service","Python (FastAPI) AI service to structure reports (NLP) and compute the urgency score","DeliveryRegistry smart contract (Solidity and Hardhat) on the Sepolia testnet to record delivery hashes","Strategic Domain-Driven Design: five bounded contexts and architecture documented with C4"],
+        keyFeatures: ["Zone prioritization by damage severity, affected families, vulnerable population and time without assistance","Distribution recommendation capped by real inventory, with mandatory human approval","Field mobile app (Flutter): SOS, report tracking and prioritized missions","Delivery verification with QR, signature, photo and Blockchain seal"],
+        challengesSolved: "Combining AI, optimization and Blockchain in a multi-component architecture where the final decision stays human and traceability never exposes personal data."
+      },
+      {
+        id: "project-waqta-auxia-landing",
+        title: "AuxIA LP — Intelligent Relief Landing Page",
+        tagline: "Official AuxIA landing page presenting the AI and Blockchain emergency management platform.",
+        description: "Web portal presenting AuxIA's proposal, features and apps for citizens and field responders.",
+        longDescription: "Institutional landing page for AuxIA (Waqta Labs), built with HTML5, CSS3 and JavaScript and published on Vercel. It presents the problem, the value proposition and the platform's web and mobile apps. Its design comes from the wireframes and mock-ups produced in the project's UX process.",
+        category: "frontend",
+        tags: ["HTML5","CSS3","JavaScript","Vercel","Landing Page","UX Design"],
+        image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "Landing page published on Vercel",
+        liveUrl: "https://site-two-mu-26.vercel.app",
+        githubUrl: "https://github.com/Waqta-Labs/site",
+        architectureHighlights: ["Static site in HTML5, CSS3 and JavaScript with no framework dependencies","Continuous deployment on Vercel from the Waqta-Labs organization repository","Design based on wireframes and mock-ups of the hero, features and apps views"],
+        keyFeatures: ["Clear presentation of the problem and AuxIA's value proposition","Sections for the citizen and responder apps","Responsive design"],
+        challengesSolved: "Turning a complex technical proposal (AI, Blockchain, emergency management) into a clear message for citizens and authorities."
+      },
+      
+      {
+        id: "project-fortunato",
+        title: "Fortunato — Coffee Roastery Management Platform",
+        tagline: "Web application to manage lots, roasting, inventory, pricing and subscriptions for a specialty coffee roastery.",
+        description: "Frontend of Fortunato Coffee Roaster's internal platform: green and roasted lots, roasting orders, warehouses, costing and pricing, and customer subscriptions.",
+        longDescription: "Fortunato is a management web application for a coffee roastery. It digitizes daily operations: green and roasted lot inventory per warehouse, roasting orders with their batches (output weight, shrinkage and Agtron), roast profiles, samples, bags and supplies, costing and tiered price lists, and customer subscriptions. It includes login, users and permission-based roles that determine which modules each person sees. I build the frontend and integrate with the backend API (Express, Prisma and PostgreSQL), and I document the issues I find for the backend team.",
+        category: "frontend",
+        tags: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","Clean Architecture","REST APIs"],
+        image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "A coffee roastery's operations in a single platform",
+        architectureHighlights: ["Vue 3 and Vite SPA with Pinia, Vue Router and vue-i18n (Spanish and English)","Modular, layered architecture (domain, application, infrastructure and presentation) with use cases and repositories","Role-based access control: routes and menus are filtered by the user's permissions","Unified API error handling and Peru-specific currency and date formats"],
+        keyFeatures: ["Green and roasted coffee inventory per warehouse","Roasting orders with batches, shrinkage and roast profiles","Costing, tiered pricing and customer subscriptions","User, role and permission management"],
+        challengesSolved: "Integrating the frontend with an evolving backend: validating every contract against the real API code and documenting the differences to keep the interface consistent."
+      },
+      {
+        id: "project-4",
+        title: "QA Test Automation & Verification — Mandü (Visma)",
+        tagline: "Quality assurance strategies combining manual and automated testing with Cypress & Selenium.",
+        description: "Functional validation, test matrix design, E2E automation, and defect tracking in Jira for enterprise talent management platforms.",
+        longDescription: "As a QA Trainee at Mandü (Visma group company), I participate across the full software quality assurance lifecycle: from test case design and documentation to automated test execution with Cypress and Selenium and Scrum defect management.",
+        category: "fullstack",
+        tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        featured: false,
+        year: "2026",
+        impactMetric: "Reduced validation turnaround time and expanded regression test coverage",
+        liveUrl: "https://manduet.com",
+        githubUrl: "https://github.com/noaa01100001/QA-Automatization-Showcase",
+        architectureHighlights: [
+          "Design and thorough documentation of test cases prior to production releases",
+          "Development and maintenance of automated tests with Cypress and Selenium for regression coverage",
+          "Defect lifecycle tracking in Jira in close collaboration with developers and product managers",
+          "Active involvement in all Scrum ceremonies: sprint planning, refinements, and retrospectives"
+        ],
+        keyFeatures: [
+          "Structured test plans and functional coverage matrices",
+          "Automated regression suites for rapid agile validation",
+          "Detailed defect reports with technical evidence and reproducible steps",
+          "Rigorous fix verification and exploratory testing"
+        ],
+        challengesSolved: "Integrated automated test validations into critical user journeys to detect defects early and speed up continuous delivery cycles."
+      },
+            {
         id: "project-celevigrotix-fullstack",
-        title: "Grotix — Agrotech Platform & IoT Ecosystem",
+        title: "Celevi - Grotix — Agrotech Platform & IoT Ecosystem",
         tagline: "Intelligent ecosystem for crop monitoring and automated irrigation with IoT telemetry, sensors, and distributed architecture.",
         description: "Comprehensive Agrotech platform for real-time greenhouse and crop monitoring, microclimate management, and resource optimization through IoT analytics.",
         longDescription: "Grotix was engineered as an agricultural technology solution for automated crop monitoring and control. Built with a clean and modular architecture, it ingests real-time sensor telemetry (soil moisture, temperature, pH, and light radiation), coordinates smart irrigation actuators, and exposes secure REST APIs for analytical dashboards and multiplatform clients.",
@@ -1058,10 +1143,10 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         tags: ["Agrotech & IoT", "Clean Architecture", "Telemetry & Sensors", "Full-Stack", "REST APIs", "Automation", "Quality Assurance", "Git & CI/CD"],
         image: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80",
         featured: true,
-        year: "2025",
+        year: "2026",
         impactMetric: "Real-time crop telemetry and modular distributed architecture",
         liveUrl: "https://celevigrotix.github.io/Grotix_LandingPage/",
-        githubUrl: "https://github.com/CeleviGrotix",
+        githubUrl: "https://github.com/orgs/CeleviGrotix/repositories",
         architectureHighlights: [
           "Real-time ingestion and processing of IoT sensor telemetry (soil moisture, temperature, pH, and radiation)",
           "Modular backend architecture built under Clean Architecture principles with strict layer decoupling",
@@ -1078,7 +1163,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-celevigrotix-landing",
-        title: "Grotix Landing Page — Agrotech Portal",
+        title: "Grotix LP — Agrotech Portal",
         tagline: "Official Grotix landing page showcasing the Agrotech ecosystem, IoT sensor hardware, and grower solutions.",
         description: "High-converting, responsive web portal introducing Grotix's value proposition: smart crop monitoring, IoT hardware, and custom plans for producers.",
         longDescription: "Frontend engineering for the official Grotix portal (https://celevigrotix.github.io/Grotix_LandingPage/), implementing a modern 'Agro-Tech' design system, intuitive navigation, interactive feature showcases, and comprehensive mobile-first performance optimizations.",
@@ -1086,7 +1171,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         tags: ["Landing Page", "Agrotech UI", "UI/UX Design", "Responsive Web", "TypeScript", "Tailwind CSS", "Mobile-First"],
         image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80",
         featured: false,
-        year: "2025",
+        year: "2026",
         impactMetric: "High-performance Agrotech portal with responsive interactive design",
         liveUrl: "https://celevigrotix.github.io/Grotix_LandingPage/",
         githubUrl: "https://github.com/CeleviGrotix/Grotix_LandingPage",
@@ -1106,18 +1191,18 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-1-fullstack",
-        title: "Livria — Digital Book Ecosystem (Full-Stack & Web)",
+        title: "Defontes - Livria — Digital Book Ecosystem (Full-Stack & Web)",
         tagline: "Multiplatform ecosystem featuring a Vue 3/Vite web app, Flutter mobile app, Jetpack Compose admin panel, and C# (.NET) backend.",
         description: "Full-stack ecosystem designed for book catalog management and community discovery with Clean Architecture, OpenAPI/Swagger contracts, and thorough QA.",
         longDescription: "Livria was engineered as a modular multiplatform ecosystem connecting readers and book distributors. It brings together a responsive web app built in Vue 3 and Vite, a native mobile app in Flutter for end-users, and a Jetpack Compose administrative panel for moderation, all powered by a robust C# (.NET) backend API.",
         category: "fullstack",
         tags: ["Vue.js", "Vite", "Flutter", "Jetpack Compose", "C# (.NET)", "OpenAPI/Swagger", "Clean Architecture", "REST APIs"],
-        image: "https://images.unsplash.com/photo-1507842229451-7f01be85ab4d?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
         featured: true,
         year: "2025",
         impactMetric: "Multiplatform full-stack ecosystem (Web, Mobile & Admin) with Clean Architecture",
-        liveUrl: "https://livriaorg.github.io/LivriaLanding",
-        githubUrl: "https://github.com/livriaorg",
+        liveUrl: "https://upc-pre-202610-1asi0732-12278-defontes.github.io/livria-landing-page/",
+        githubUrl: "https://github.com/orgs/upc-pre-202610-1asi0732-12278-defontes/repositories",
         architectureHighlights: [
           "Web portal in Vue 3 + Vite, native mobile app in Flutter, and admin dashboard in Jetpack Compose",
           "Backend micro-services in C# (.NET) structured under Clean Architecture with OpenAPI documentation",
@@ -1134,7 +1219,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-1-landing",
-        title: "Livria Landing Page — Launch Portal",
+        title: "Livria LP — Launch Portal",
         tagline: "Official Livria landing page engineered with Vue 3 and Vite for public presentation.",
         description: "Modern, responsive landing page showcasing Livria's features, driving reader conversion, and providing multiplatform download access.",
         longDescription: "Design and frontend development for Livria's launch portal, focused on user acquisition, catalog showcases, and mobile app download promotion.",
@@ -1144,8 +1229,8 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         featured: false,
         year: "2025",
         impactMetric: "High-performance responsive landing page with fluid animations and optimized UX",
-        liveUrl: "https://livriaorg.github.io/LivriaLanding",
-        githubUrl: "https://github.com/livriaorg/LivriaLanding",
+        liveUrl: "https://upc-pre-202610-1asi0732-12278-defontes.github.io/livria-landing-page/",
+        githubUrl: "https://github.com/orgs/upc-pre-202610-1asi0732-12278-defontes/repositories",
         architectureHighlights: [
           "Built with Vue 3 and Vite for instant load and fluid interactivity",
           "Aesthetic and adaptive layouts with refined typography and spacing",
@@ -1171,7 +1256,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         year: "2024",
         impactMetric: "DDD architecture for complete traceability and social impact analytics",
         liveUrl: "https://wasi-masi.github.io/Voluntrack-LandingPage",
-        githubUrl: "https://github.com/wasi-masi/Voluntrack-LandingPage",
+        githubUrl: "https://github.com/orgs/Wasi-Masi/repositories",
         architectureHighlights: [
           "Modular, reactive Angular frontend with robust state handling and client-side validations",
           "Core business logic in Java applying Domain-Driven Design (DDD) and SOLID principles",
@@ -1213,34 +1298,6 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
           "Instant navigation and high performance across modern browsers"
         ],
         challengesSolved: "Optimized multimedia assets and animation pipelines, ensuring page load times under 1 second and maximum accessibility compliance."
-      },
-      {
-        id: "project-4",
-        title: "QA Test Automation & Verification — Mandü (Visma)",
-        tagline: "Quality assurance strategies combining manual and automated testing with Cypress & Selenium.",
-        description: "Functional validation, test matrix design, E2E automation, and defect tracking in Jira for enterprise talent management platforms.",
-        longDescription: "As a QA Trainee at Mandü (Visma group company), I participate across the full software quality assurance lifecycle: from test case design and documentation to automated test execution with Cypress and Selenium and Scrum defect management.",
-        category: "fullstack",
-        tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-        featured: false,
-        year: "2026",
-        impactMetric: "Reduced validation turnaround time and expanded regression test coverage",
-        liveUrl: "https://manduet.com",
-        githubUrl: "https://github.com",
-        architectureHighlights: [
-          "Design and thorough documentation of test cases prior to production releases",
-          "Development and maintenance of automated tests with Cypress and Selenium for regression coverage",
-          "Defect lifecycle tracking in Jira in close collaboration with developers and product managers",
-          "Active involvement in all Scrum ceremonies: sprint planning, refinements, and retrospectives"
-        ],
-        keyFeatures: [
-          "Structured test plans and functional coverage matrices",
-          "Automated regression suites for rapid agile validation",
-          "Detailed defect reports with technical evidence and reproducible steps",
-          "Rigorous fix verification and exploratory testing"
-        ],
-        challengesSolved: "Integrated automated test validations into critical user journeys to detect defects early and speed up continuous delivery cycles."
       }
     ],
     skillCategories: initialPortfolioData.skillCategories,
@@ -1263,6 +1320,17 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         companyUrl: "https://manduet.com"
       },
       {
+        id: "exp-fortunato",
+        role: "Frontend Developer",
+        company: "Fortunato Coffee Roaster",
+        location: "Lima, Peru",
+        period: "Oct 2026 — Present",
+        current: true,
+        description: "Frontend development of a management web platform for a specialty coffee roastery: inventory, roasting, costing and subscriptions.",
+        achievements: ["Built a Vue 3 SPA with Pinia, Vue Router and vue-i18n, organized by modules and layers (domain, application, infrastructure and presentation).","Implemented the lots and warehouses, roasting orders with batches and profiles, samples, bags, supplies, pricing and subscriptions modules.","Role- and permission-based access control that filters routes and menus per user.","Integrated with the REST API and documented backend inconsistencies for the responsible team."],
+        technologies: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","JavaScript","REST APIs","Clean Architecture"]
+      },
+      {
         id: "exp-2",
         role: "Specialty Barista",
         company: "Balicafé · Lumocafé · Alanya Repostería",
@@ -1282,13 +1350,13 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     educations: [
       {
         id: "edu-1",
-        degree: "B.S. in Software Engineering (8th Semester in progress)",
+        degree: "B.S. in Software Engineering (9th Semester in progress)",
         institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
         location: "Lima, Peru",
-        period: "2023 — 2028 (8th semester in progress)",
+        period: "2023 — 2027 (9th semester in progress)",
         honors: "Ranked in the Top 10% (Décimo Superior)",
         details: [
-          "8th-semester student with comprehensive coursework in multiplatform software development, requirements engineering, quality assurance, software architectures, and agile methodologies.",
+          "9th-semester student with comprehensive coursework in multiplatform software development, requirements engineering, quality assurance, software architectures, and agile methodologies.",
           "Core focus on Clean Architecture, Domain-Driven Design (DDD), SOLID principles, and user-centric systems design."
         ]
       },
@@ -1360,21 +1428,21 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       name: "Ainhoa Castillo Garay",
       pronouns: "elle",
       role: "QA Trainee & Étudiante en Génie Logiciel",
-      headline: "QA Trainee chez Mandü (Groupe Visma) et étudiante en 8e cycle de Génie Logiciel (Top 10% Décimo Superior à l'UPC). Spécialisée en assurance qualité, automatisation de tests et développement logiciel multiplateforme.",
+      headline: "QA Trainee chez Mandü (Groupe Visma) et étudiante en 9e cycle de Génie Logiciel (Top 10% Décimo Superior à l'UPC). Spécialisée en assurance qualité, automatisation de tests et développement logiciel multiplateforme.",
       location: "Lima, Pérou",
       availability: "Disponible pour des opportunités en génie logiciel",
       email: "ainhoa.c.garay@gmail.com",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
       bioParagraphs: [
-        "Étudiante en 8ème cycle de Génie Logiciel à l'Universidad Peruana de Ciencias Aplicadas (UPC), classée dans le Décimo Superior (Top 10%), occupant actuellement le poste de QA Trainee chez Mandü (société du groupe Visma).",
-        "Au quotidien, je combine le contrôle qualité—conception et exécution de cas de tests manuels et automatisés avec Cypress et Selenium, et gestion des anomalies sur Jira—avec une expérience préalable de développeuse. J'ai travaillé avec Vue.js, Angular et Flutter en frontend, et avec C#, Java et Node.js en backend, en appliquant rigoureusement les principes SOLID, le DDD et les méthodes agiles comme Scrum.",
+        "Étudiante en 9ème cycle de Génie Logiciel à l'Universidad Peruana de Ciencias Aplicadas (UPC), classée dans le Décimo Superior (Top 10%), occupant actuellement le poste de QA Trainee chez Mandü (société du groupe Visma).",
+        "Au quotidien, je combine le contrôle qualité—conception et exécution de cas de tests manuels et automatisés avec Cypress, Selenium et Playwright, et gestion des anomalies sur Jira—avec une expérience préalable de développeuse. J'ai travaillé avec Vue.js, Angular et Flutter en frontend, et avec C#, Java et Node.js en backend, en appliquant rigoureusement les principes SOLID, le DDD et les méthodes agiles comme Scrum.",
         "Ce profil hybride entre développement et qualité me permet de comprendre l'intégralité du cycle de vie logiciel (SDLC) et d'apporter un regard critique, analytique et soucieux du détail à chaque étape des tests.",
         "Parallèlement à mes études, j'ai exercé comme Barista de Spécialité, où j'ai développé une grande précision technique, une capacité d'analyse sous pression et une communication efficace avec des équipes variées. Ce sont des compétences que j'applique aujourd'hui directement aux tests logiciels et au travail collaboratif dans des contextes pluridisciplinaires."
       ],
       coreValues: [
         {
           title: "Assurance Qualité & Rigueur QA",
-          description: "Conception et exécution de plans de tests manuels et automatisés avec Cypress et Selenium pour garantir un logiciel fiable et sans régressions.",
+          description: "Conception et exécution de plans de tests manuels et automatisés avec Cypress, Selenium et Playwright pour garantir un logiciel fiable et sans régressions.",
           icon: "ShieldCheck"
         },
         {
@@ -1395,19 +1463,19 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       ],
       stats: [
         {
-          label: "8e Semestre · Top 10%",
+          label: "9e Semestre · Top 10%",
           value: "Top 10%",
           sublabel: "Génie Logiciel UPC"
         },
         {
           label: "Spécialisations",
-          value: "8+",
+          value: "6+",
           sublabel: "Scrum Master, GCP & Python"
         },
         {
           label: "Projets Clés",
           value: "5+",
-          sublabel: "Grotix, Livria, VolunTrack, Raves, etc."
+          sublabel: "AuxIA, Grotix, Livria, VolunTrack, Raves, etc."
         },
         {
           label: "Langues",
@@ -1419,8 +1487,89 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     },
     projects: [
       {
+        id: "project-waqta-auxia-fullstack",
+        title: "Waqta Labs - AuxIA — Gestion d'Urgences avec IA & Blockchain",
+        tagline: "Plateforme pour prioriser les zones touchées, répartir des ressources limitées et vérifier chaque livraison lors de catastrophes au Pérou.",
+        description: "AuxIA (Secours Intelligent) priorise les zones touchées grâce à l'IA, recommande la distribution selon l'inventaire réel et enregistre chaque livraison avec une preuve vérifiable sur Blockchain.",
+        longDescription: "AuxIA est le produit de Waqta Labs, une startup qui applique l'Intelligence Artificielle et la Blockchain à des problèmes sociaux à fort impact. Elle répond à la question de prioriser, distribuer et tracer l'aide humanitaire lorsque l'information de terrain est fragmentée et les ressources limitées. Elle traite des rapports en langage naturel, calcule un score d'urgence par zone, recommande une distribution plafonnée par le stock disponible et exige une validation humaine avant exécution. Chaque livraison est appuyée par un hash Blockchain, sans stocker de données personnelles sensibles. Projet du cours Architectures Logicielles Émergentes (UPC, 2026).",
+        category: "fullstack",
+        tags: ["Java & Spring Boot","Python & FastAPI","Flutter","React & Vite","Solidity & Hardhat","PostgreSQL (Neon)","Azure","Domain-Driven Design"],
+        image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "Priorisation par IA et livraisons vérifiables sur Blockchain",
+        liveUrl: "https://site-two-mu-26.vercel.app",
+        githubUrl: "https://github.com/orgs/Waqta-Labs/repositories",
+        architectureHighlights: ["API backend en Java 21 et Spring Boot, avec Swagger/OpenAPI, déployée sur Azure App Service","Service d'IA en Python (FastAPI) pour structurer les rapports (NLP) et calculer le score d'urgence","Smart contract DeliveryRegistry (Solidity et Hardhat) sur le testnet Sepolia pour enregistrer les hashes de livraison","Domain-Driven Design stratégique : cinq bounded contexts et architecture documentée avec C4"],
+        keyFeatures: ["Priorisation des zones selon la gravité, les familles touchées, la population vulnérable et le temps sans assistance","Recommandation de distribution plafonnée par l'inventaire réel, avec validation humaine obligatoire","Application mobile de terrain (Flutter) : SOS, suivi du rapport et missions priorisées","Vérification des livraisons par QR, signature, photo et sceau Blockchain"],
+        challengesSolved: "Combiner IA, optimisation et Blockchain dans une architecture multi-composants où la décision finale reste humaine et la traçabilité n'expose aucune donnée personnelle."
+      },
+      {
+        id: "project-waqta-auxia-landing",
+        title: "AuxIA LP — Landing Page de Secours Intelligent",
+        tagline: "Landing page officielle d'AuxIA présentant la plateforme de gestion d'urgences par IA et Blockchain.",
+        description: "Portail web présentant la proposition d'AuxIA, ses fonctions et ses applications pour citoyens et secouristes.",
+        longDescription: "Landing page institutionnelle d'AuxIA (Waqta Labs), construite en HTML5, CSS3 et JavaScript et publiée sur Vercel. Elle présente le problème, la proposition de valeur et les applications web et mobile de la plateforme. Son design découle des wireframes et maquettes du processus UX du projet.",
+        category: "frontend",
+        tags: ["HTML5","CSS3","JavaScript","Vercel","Landing Page","UX Design"],
+        image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80",
+        featured: true,
+        year: "2026",
+        impactMetric: "Landing page publiée sur Vercel",
+        liveUrl: "https://site-two-mu-26.vercel.app",
+        githubUrl: "https://github.com/Waqta-Labs/site",
+        architectureHighlights: ["Site statique en HTML5, CSS3 et JavaScript sans framework","Déploiement continu sur Vercel depuis le dépôt de l'organisation Waqta-Labs","Design basé sur les wireframes et maquettes des vues hero, fonctions et applications"],
+        keyFeatures: ["Présentation claire du problème et de la proposition de valeur d'AuxIA","Sections pour les applications citoyen et secouriste","Design responsive"],
+        challengesSolved: "Traduire une proposition technique complexe (IA, Blockchain, gestion d'urgences) en un message clair pour citoyens et autorités."
+      },
+      
+            {
+              id: "project-fortunato",
+              title: "Fortunato — Plateforme de Gestion pour Torréfaction de Café",
+              tagline: "Application web pour gérer les lots, la torréfaction, l'inventaire, les prix et les abonnements d'une torréfaction de café de spécialité.",
+              description: "Frontend de la plateforme interne de Fortunato Coffee Roaster : lots de café vert et torréfié, ordres de torréfaction, entrepôts, coûts et prix, et abonnements clients.",
+              longDescription: "Fortunato est une application web de gestion pour une torréfaction de café. Elle numérise l'activité quotidienne : l'inventaire des lots verts et torréfiés par entrepôt, les ordres de torréfaction avec leurs batchs (poids de sortie, perte et Agtron), les fiches de torréfaction, échantillons, sacs et fournitures, le calcul des coûts et la grille de prix par paliers, et les abonnements clients. Elle comprend connexion, utilisateurs et rôles avec permissions qui déterminent les modules visibles par chacun. Je développe le frontend et m'intègre à l'API du backend (Express, Prisma et PostgreSQL), en documentant les problèmes rencontrés pour l'équipe backend.",
+              category: "frontend",
+              tags: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","Clean Architecture","REST APIs"],
+              image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80",
+              featured: true,
+              year: "2026",
+              impactMetric: "Les opérations d'une torréfaction sur une seule plateforme",
+              architectureHighlights: ["SPA Vue 3 et Vite avec Pinia, Vue Router et vue-i18n (espagnol et anglais)","Architecture modulaire en couches (domaine, application, infrastructure et présentation) avec cas d'usage et dépôts","Contrôle d'accès par rôle : routes et menus filtrés selon les permissions de l'utilisateur","Gestion unifiée des erreurs de l'API et formats de monnaie et de dates pour le Pérou"],
+              keyFeatures: ["Inventaire de café vert et torréfié par entrepôt","Ordres de torréfaction avec batchs, perte et fiches de torréfaction","Coûts, prix par paliers et abonnements clients","Gestion des utilisateurs, rôles et permissions"],
+              challengesSolved: "Intégrer le frontend à un backend en évolution : valider chaque contrat avec le code réel de l'API et documenter les écarts pour garder l'interface cohérente."
+            },
+            {
+        id: "project-4",
+        title: "QA Test Automation & Verification — Mandü (Visma)",
+        tagline: "Stratégies d'assurance qualité avec tests manuels et automatisation sous Cypress & Selenium.",
+        description: "Validation fonctionnelle, conception de matrices de tests, automatisation E2E et suivi des anomalies sous Jira pour plateforme RH d'entreprise.",
+        longDescription: "En tant que QA Trainee chez Mandü (société du groupe Visma), je participe à l'ensemble du cycle d'assurance qualité logicielle : conception et documentation des cas de test, automatisation avec Cypress et Selenium et gestion agile des anomalies.",
+        category: "fullstack",
+        tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        featured: false,
+        year: "2026",
+        impactMetric: "Réduction des temps de validation et couverture accrue des tests de non-régression",
+        liveUrl: "https://manduet.com",
+        githubUrl: "https://github.com/noaa01100001/QA-Automatization-Showcase",
+        architectureHighlights: [
+          "Conception et documentation rigoureuse des cas de test avant les déploiements en production",
+          "Développement et maintenance de tests automatisés avec Cypress et Selenium pour la couverture de non-régression",
+          "Suivi du cycle de vie des anomalies sur Jira en collaboration étroite avec les développeurs et POs",
+          "Participation active aux cérémonies Scrum : planification, affinages et rétrospectives"
+        ],
+        keyFeatures: [
+          "Plans de test structurés et matrices de couverture fonctionnelle",
+          "Suites de non-régression automatisées pour validation agile continue",
+          "Rapports détaillés d'anomalies avec preuves techniques et étapes reproductibles",
+          "Vérification rigoureuse des correctifs et tests exploratoires"
+        ],
+        challengesSolved: "Intégration de tests automatisés dans les parcours critiques afin de détecter les anomalies au plus tôt et d'accélérer les cycles de livraison continue."
+      },
+      {
         id: "project-celevigrotix-fullstack",
-        title: "Grotix — Plateforme Agrotech & Écosystème IoT",
+        title: "Celevi - Grotix — Plateforme Agrotech & Écosystème IoT",
         tagline: "Écosystème intelligent pour la surveillance et l'automatisation des cultures avec télémétrie IoT, capteurs et architecture distribuée.",
         description: "Plateforme Agrotech complète pour le suivi en temps réel des serres et cultures, gestion des microclimats et optimisation des ressources via l'IoT et l'analytique.",
         longDescription: "Grotix a été conçu comme une solution technologique agricole dédiée au contrôle et à l'automatisation des cultures. Développé selon une architecture propre et modulaire, il traite la télémétrie des capteurs en temps réel (humidité du sol, température, pH et rayonnement), contrôle les vannes d'irrigation intelligente et expose des APIs REST sécurisées.",
@@ -1428,10 +1577,10 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         tags: ["Agrotech & IoT", "Clean Architecture", "Telemetry & Sensors", "Full-Stack", "REST APIs", "Automation", "Quality Assurance", "Git & CI/CD"],
         image: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80",
         featured: true,
-        year: "2025",
+        year: "2026",
         impactMetric: "Télémétrie agricole en temps réel et architecture distribuée modulaire",
         liveUrl: "https://celevigrotix.github.io/Grotix_LandingPage/",
-        githubUrl: "https://github.com/CeleviGrotix",
+        githubUrl: "https://github.com/orgs/CeleviGrotix/repositories",
         architectureHighlights: [
           "Ingestion et traitement en direct de la télémétrie des capteurs IoT (humidité du sol, température, pH et rayonnement)",
           "Architecture backend modulaire sous Clean Architecture garantissant un découplage rigoureux",
@@ -1448,7 +1597,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-celevigrotix-landing",
-        title: "Grotix Landing Page — Portail Agrotech",
+        title: "Grotix LP — Portail Agrotech",
         tagline: "Page de présentation officielle de l'écosystème Grotix, des capteurs IoT et des solutions pour agriculteurs.",
         description: "Portail web réactif et à fort taux de conversion présentant les solutions Grotix : suivi intelligent des cultures, matériel IoT et forfaits producteurs.",
         longDescription: "Développement frontend de la landing page officielle de Grotix (https://celevigrotix.github.io/Grotix_LandingPage/), avec une charte graphique 'Agro-Tech' moderne, une navigation intuitive et une optimisation mobile-first poussée.",
@@ -1456,7 +1605,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         tags: ["Landing Page", "Agrotech UI", "UI/UX Design", "Responsive Web", "TypeScript", "Tailwind CSS", "Mobile-First"],
         image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80",
         featured: false,
-        year: "2025",
+        year: "2026",
         impactMetric: "Portail Agrotech haute performance avec design réactif et interactif",
         liveUrl: "https://celevigrotix.github.io/Grotix_LandingPage/",
         githubUrl: "https://github.com/CeleviGrotix/Grotix_LandingPage",
@@ -1476,18 +1625,18 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-1-fullstack",
-        title: "Livria — Écosystème Numérique du Livre (Full-Stack & Web)",
+        title: "Defontes - Livria — Écosystème Numérique du Livre (Full-Stack & Web)",
         tagline: "Écosystème multiplateforme comprenant une application web en Vue 3/Vite, une app mobile Flutter, un panneau Jetpack Compose et une API C# (.NET).",
         description: "Écosystème complet dédié à la gestion et au catalogue de livres avec Clean Architecture, services REST documentés OpenAPI/Swagger et validation QA rigoureuse.",
         longDescription: "Livria a été conçu comme un écosystème modulaire reliant lecteurs et distributeurs. Il intègre une application web complète en Vue 3 + Vite, une application mobile en Flutter pour les utilisateurs finaux, et un panneau d'administration en Jetpack Compose, le tout soutenu par une API C# (.NET).",
         category: "fullstack",
         tags: ["Vue.js", "Vite", "Flutter", "Jetpack Compose", "C# (.NET)", "OpenAPI/Swagger", "Clean Architecture", "REST APIs"],
-        image: "https://images.unsplash.com/photo-1507842229451-7f01be85ab4d?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
         featured: true,
         year: "2025",
         impactMetric: "Écosystème multiplateforme complet (Web, Mobile & Admin) sous Clean Architecture",
-        liveUrl: "https://livriaorg.github.io/LivriaLanding",
-        githubUrl: "https://github.com/livriaorg",
+        liveUrl: "https://upc-pre-202610-1asi0732-12278-defontes.github.io/livria-landing-page/",
+        githubUrl: "https://github.com/orgs/upc-pre-202610-1asi0732-12278-defontes/repositories",
         architectureHighlights: [
           "Application web en Vue 3 + Vite, application native Flutter et panneau Jetpack Compose",
           "Services backend en C# (.NET) organisés sous Clean Architecture avec documentation OpenAPI/Swagger",
@@ -1504,7 +1653,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       },
       {
         id: "project-1-landing",
-        title: "Livria Landing Page — Portail de Lancement",
+        title: "Livria LP — Portail de Lancement",
         tagline: "Page de lancement officielle de Livria développée en Vue 3 et Vite pour la présentation de la plateforme.",
         description: "Landing page moderne et réactive pour présenter les fonctionnalités de Livria et inciter au téléchargement des applications multiplateformes.",
         longDescription: "Conception et développement de la landing page de Livria, axée sur l'acquisition d'utilisateurs, la découverte du catalogue et la mise en valeur des applications mobiles.",
@@ -1514,8 +1663,8 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         featured: false,
         year: "2025",
         impactMetric: "Landing page réactive haute performance avec micro-animations et UX soignée",
-        liveUrl: "https://livriaorg.github.io/LivriaLanding",
-        githubUrl: "https://github.com/livriaorg/LivriaLanding",
+        liveUrl: "https://upc-pre-202610-1asi0732-12278-defontes.github.io/livria-landing-page/",
+        githubUrl: "https://github.com/orgs/upc-pre-202610-1asi0732-12278-defontes/repositories",
         architectureHighlights: [
           "Conçue avec Vue 3 et Vite pour un chargement instantané et une grande fluidité",
           "Mise en page esthétique et réactive avec typographie et espacements soignés",
@@ -1541,7 +1690,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         year: "2024",
         impactMetric: "Architecture DDD pour la traçabilité et l'analyse de l'impact social",
         liveUrl: "https://wasi-masi.github.io/Voluntrack-LandingPage",
-        githubUrl: "https://github.com/wasi-masi/Voluntrack-LandingPage",
+        githubUrl: "https://github.com/orgs/Wasi-Masi/repositories",
         architectureHighlights: [
           "Frontend modulaire et réactif en Angular avec validation rigoureuse des données",
           "Logique métier en Java appliquant le Domain-Driven Design (DDD) et SOLID",
@@ -1583,35 +1732,8 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
           "Navigation instantanée et excellente fluidité sur tous les navigateurs récents"
         ],
         challengesSolved: "Optimisation poussée des médias et des transitions visuelles, garantissant des temps de chargement inférieurs à 1 seconde."
-      },
-      {
-        id: "project-4",
-        title: "QA Test Automation & Verification — Mandü (Visma)",
-        tagline: "Stratégies d'assurance qualité avec tests manuels et automatisation sous Cypress & Selenium.",
-        description: "Validation fonctionnelle, conception de matrices de tests, automatisation E2E et suivi des anomalies sous Jira pour plateforme RH d'entreprise.",
-        longDescription: "En tant que QA Trainee chez Mandü (société du groupe Visma), je participe à l'ensemble du cycle d'assurance qualité logicielle : conception et documentation des cas de test, automatisation avec Cypress et Selenium et gestion agile des anomalies.",
-        category: "fullstack",
-        tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-        featured: false,
-        year: "2026",
-        impactMetric: "Réduction des temps de validation et couverture accrue des tests de non-régression",
-        liveUrl: "https://manduet.com",
-        githubUrl: "https://github.com",
-        architectureHighlights: [
-          "Conception et documentation rigoureuse des cas de test avant les déploiements en production",
-          "Développement et maintenance de tests automatisés avec Cypress et Selenium pour la couverture de non-régression",
-          "Suivi du cycle de vie des anomalies sur Jira en collaboration étroite avec les développeurs et POs",
-          "Participation active aux cérémonies Scrum : planification, affinages et rétrospectives"
-        ],
-        keyFeatures: [
-          "Plans de test structurés et matrices de couverture fonctionnelle",
-          "Suites de non-régression automatisées pour validation agile continue",
-          "Rapports détaillés d'anomalies avec preuves techniques et étapes reproductibles",
-          "Vérification rigoureuse des correctifs et tests exploratoires"
-        ],
-        challengesSolved: "Intégration de tests automatisés dans les parcours critiques afin de détecter les anomalies au plus tôt et d'accélérer les cycles de livraison continue."
       }
+
     ],
     skillCategories: initialPortfolioData.skillCategories,
     experiences: [
@@ -1633,6 +1755,17 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
         companyUrl: "https://manduet.com"
       },
       {
+        id: "exp-fortunato",
+        role: "Développeuse Frontend",
+        company: "Fortunato Coffee Roaster",
+        location: "Lima, Pérou",
+        period: "Oct 2026 — Présent",
+        current: true,
+        description: "Développement du frontend d'une plateforme web de gestion pour une torréfaction de café de spécialité : inventaire, torréfaction, coûts et abonnements.",
+        achievements: ["Développement d'une SPA Vue 3 avec Pinia, Vue Router et vue-i18n, organisée en modules et couches (domaine, application, infrastructure et présentation).","Implémentation des modules lots et entrepôts, ordres de torréfaction avec batchs et fiches, échantillons, sacs, fournitures, prix et abonnements.","Contrôle d'accès par rôle et permissions filtrant routes et menus selon l'utilisateur.","Intégration à l'API REST et documentation des incohérences du backend pour l'équipe responsable."],
+        technologies: ["Vue 3","Vite","Pinia","Vue Router","vue-i18n","Axios","JavaScript","REST APIs","Clean Architecture"]
+      },
+      {
         id: "exp-2",
         role: "Barista de Spécialité",
         company: "Balicafé · Lumocafé · Alanya Repostería",
@@ -1652,13 +1785,13 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     educations: [
       {
         id: "edu-1",
-        degree: "Licence en Génie Logiciel (8e cycle en cours)",
+        degree: "Licence en Génie Logiciel (9e cycle en cours)",
         institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
         location: "Lima, Pérou",
-        period: "2023 — 2028 (8e cycle en cours)",
+        period: "2023 — 2027 (9e cycle en cours)",
         honors: "Classée dans le Top 10% (Décimo Superior)",
         details: [
-          "Étudiante en 8e cycle avec formation approfondie en ingénierie logicielle multiplateforme, recueil des exigences, assurance qualité, architectures logicielles et méthodes agiles.",
+          "Étudiante en 9e cycle avec formation approfondie en ingénierie logicielle multiplateforme, recueil des exigences, assurance qualité, architectures logicielles et méthodes agiles.",
           "Spécialisation en Clean Architecture, Domain-Driven Design (DDD), principes SOLID et ergonomie logicielle."
         ]
       },
