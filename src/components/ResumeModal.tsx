@@ -1,220 +1,194 @@
 import React, { useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { getAccentStyles } from '../utils/themeHelpers';
-import {
-  X,
-  Printer,
-  Download,
-  Briefcase,
-  GraduationCap
-} from 'lucide-react';
+import { CERTIFICATES, ISSUERS } from '../site/certificates';
+import { X, Printer, Download, Briefcase, GraduationCap, Mail } from 'lucide-react';
 
+// Currículum con el mismo lenguaje visual del sitio (tarjetas pastel, Bebas Neue, píldoras).
 export const ResumeModal: React.FC = () => {
-  const { data, isResumeOpen, setIsResumeOpen, theme, accent, showToast, t } = usePortfolio();
-  const isDark = theme === 'dark';
-  const accentStyles = getAccentStyles(accent, isDark);
+  const { data, isResumeOpen, setIsResumeOpen, showToast, t } = usePortfolio();
   const { profile, experiences, educations, skillCategories } = data;
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsResumeOpen(false);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsResumeOpen(false);
     };
     if (isResumeOpen) {
       document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('keydown', onKey);
     }
     return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [isResumeOpen, setIsResumeOpen]);
 
   if (!isResumeOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const close = () => setIsResumeOpen(false);
+  // Las etiquetas traducidas traen "01 //" y "//" decorativos: se limpian aquí
+  const clean = (x: string) => x.replace(/^\s*\d+\s*\/\/\s*/, "").replace(/\s*\/\/\s*$/, "");
 
   const handleDownloadJSON = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
-    const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `${profile.name.replace(/\s+/g, '_')}_Portfolio_Resume.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
-    showToast(t.toast.resumeDownloaded);
+    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
+    const a = document.createElement('a');
+    a.setAttribute('href', dataStr);
+    a.setAttribute('download', `${profile.name.replace(/\s+/g, '_')}_Portfolio_Resume.json`);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(t.toasts.resumeDownloaded);
   };
+
+  const SectionTitle: React.FC<{ n: string; icon?: React.ReactNode; children: React.ReactNode }> = ({ n, icon, children }) => (
+    <h3 className="font-display uppercase text-4xl sm:text-5xl leading-none flex items-center gap-3 border-t border-[var(--ink)] pt-6">
+      <span className="opacity-40">{n}</span>
+      {icon}
+      <span>{children}</span>
+    </h3>
+  );
+
+  const pill = 'inline-flex items-center gap-2 rounded-full border border-[var(--ink)] px-4 py-2 text-[13px] font-medium hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors';
 
   return (
     <div
       id="resume-modal-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/90 backdrop-blur-sm animate-fade-in"
-      onClick={() => setIsResumeOpen(false)}
+      className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-3 sm:p-6 bg-[#0e0e0e]/60 backdrop-blur-sm overflow-y-auto soft-scroll"
+      onClick={close}
     >
       <div
         id="resume-modal-content"
-        className={`relative w-full max-w-4xl border shadow-2xl overflow-hidden my-4 sm:my-6 max-h-[92vh] flex flex-col ${
-          isDark ? 'bg-[#080808] border-white/20 text-white' : 'bg-white border-black/20 text-black'
-        }`}
+        className="relative w-full max-w-4xl bg-[var(--paper)] text-[var(--ink)] rounded-[28px] shadow-2xl my-4 sm:my-6 max-h-[94vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Control Bar */}
-        <div className={`p-4 border-b flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 font-mono ${
-          isDark ? 'bg-[#080808]/95 border-white/10' : 'bg-white/95 border-black/10'
-        }`}>
+        {/* Barra de acciones */}
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-[var(--ink-15)]">
+          <span className="font-display uppercase text-2xl leading-none">CV</span>
           <div className="flex items-center gap-2">
-            <span className="font-bold text-xs uppercase tracking-wider text-[#FF4E00]">SPECIFICATION // CV</span>
-            <span className="text-xs text-neutral-400">[{profile.name}]</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs">
-            <button
-              id="print-resume-btn"
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/20 hover:border-[#FF4E00] hover:text-[#FF4E00] uppercase tracking-wider transition-colors min-h-[36px]"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>PRINT / PDF</span>
+            <button id="print-resume-btn" onClick={() => window.print()} className={pill}>
+              <Printer size={14} /> PDF
             </button>
-
-            <button
-              id="download-resume-json-btn"
-              onClick={handleDownloadJSON}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/20 hover:border-[#FF4E00] hover:text-[#FF4E00] uppercase tracking-wider transition-colors min-h-[36px]"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>JSON</span>
+            <button id="download-resume-json-btn" onClick={handleDownloadJSON} className={pill}>
+              <Download size={14} /> JSON
             </button>
-
             <button
               id="close-resume-btn"
-              onClick={() => setIsResumeOpen(false)}
-              className="p-1.5 border border-white/20 hover:border-[#FF4E00] hover:text-[#FF4E00] transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
+              onClick={close}
+              className="w-10 h-10 rounded-full border border-[var(--ink)] flex items-center justify-center hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
+              aria-label="Close"
             >
-              <X className="w-4 h-4" />
+              <X size={18} />
             </button>
           </div>
         </div>
 
-        {/* Printable Document Paper */}
-        <div className={`p-6 sm:p-12 overflow-y-auto space-y-8 font-mono ${
-          isDark ? 'bg-[#050505] text-neutral-200' : 'bg-[#FAFAFA] text-neutral-900'
-        }`}>
-          {/* Header */}
-          <div className="border-b pb-8 border-white/10">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-              <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight italic font-sans text-white">
-                {profile.name}
-              </h1>
-              <p className="text-xs text-neutral-400 uppercase">
-                {profile.location}
-              </p>
+        {/* Documento */}
+        <div className="overflow-y-auto soft-scroll p-6 sm:p-10 space-y-10">
+          {/* Cabecera */}
+          <div className="rounded-[22px] bg-[var(--yellow)] p-6 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <h1 className="font-display uppercase text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.88]">{profile.name}</h1>
+              <p className="text-[13px] opacity-70">{profile.location}</p>
             </div>
-            
-            <p className="text-sm font-bold mt-2 uppercase text-[#FF4E00] tracking-wider">
-              {profile.role}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-400 mt-3 pt-3 border-t border-white/10">
-              <span>{profile.email}</span>
-              {profile.socialLinks.map((s) => (
-                <React.Fragment key={s.id}>
-                  <span>//</span>
-                  <span className="uppercase">{s.username}</span>
-                </React.Fragment>
-              ))}
+            <p className="font-display uppercase text-2xl sm:text-3xl mt-2 opacity-70">{profile.role}</p>
+            <div className="flex flex-wrap items-center gap-2 mt-5 text-[13px]">
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full bg-[var(--ink-15)] px-3 py-1.5">
+                <Mail size={13} /> {profile.email}
+              </a>
+              {profile.socialLinks
+                .filter((s) => s.platform !== 'email')
+                .map((s) => (
+                  <span key={s.id} className="rounded-full bg-[var(--ink-15)] px-3 py-1.5">
+                    {s.username}
+                  </span>
+                ))}
             </div>
           </div>
 
-          {/* Executive Summary */}
-          <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF4E00]">
-              01 // {t.about.sectionTag}
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed font-light text-neutral-300">
+          {/* Resumen */}
+          <div className="space-y-4">
+            <SectionTitle n="01">{clean(t.about.sectionTag)}</SectionTitle>
+            <p className="text-[15px] leading-relaxed">
               {profile.headline} {profile.bioParagraphs[0]}
             </p>
           </div>
 
-          {/* Experience */}
-          <div className="space-y-6">
-            <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF4E00] flex items-center gap-2">
-              <Briefcase className="w-3.5 h-3.5" />
-              <span>02 // {t.experience.operationalEngagements}</span>
-            </div>
-
-            <div className="space-y-6">
-              {experiences.map((exp) => (
-                <div key={exp.id} className="p-4 border border-white/10 space-y-2">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs pb-2 border-b border-white/10 gap-1">
-                    <span className="font-bold text-sm uppercase text-white font-sans">
-                      {exp.role} <span className="text-[#FF4E00]">@{exp.company}</span>
-                    </span>
-                    <span className="text-neutral-400 text-[11px] uppercase">{exp.period} | {exp.location}</span>
-                  </div>
-
-                  <p className="text-xs font-light text-neutral-300 leading-relaxed">
-                    {exp.description}
-                  </p>
-
-                  <ul className="space-y-1.5 text-xs text-neutral-400 pt-1">
-                    {exp.achievements.map((ach, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#FF4E00] shrink-0">■</span>
-                        <span>{ach}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="text-[10px] text-neutral-400 pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
-                    <span className="text-[#FF4E00] font-bold">STACK:</span>
-                    {exp.technologies.join(' · ')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Education */}
-          <div className="space-y-4">
-            <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF4E00] flex items-center gap-2">
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>03 // {t.experience.academicFoundation}</span>
-            </div>
-
-            <div className="space-y-3">
-              {educations.map((edu) => (
-                <div key={edu.id} className="p-4 border border-white/10 text-xs space-y-1">
-                  <div className="flex flex-col sm:flex-row sm:justify-between font-bold text-white uppercase font-sans gap-1">
-                    <span>{edu.degree} — <span className="text-[#FF4E00]">{edu.institution}</span></span>
-                    <span className="text-neutral-400 text-[11px]">{edu.period}</span>
-                  </div>
-                  {edu.honors && <p className="text-[#FF4E00] text-[11px] uppercase">{edu.honors}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Skills Breakdown */}
-          <div className="space-y-4">
-            <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF4E00]">
-              04 // {t.skills.sectionTag}
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              {skillCategories.map((cat) => (
-                <div key={cat.id} className="p-4 border border-white/10 bg-[#080808]">
-                  <span className="font-bold text-white uppercase block mb-2">{cat.title}:</span>
-                  <span className="text-neutral-400 text-xs leading-relaxed">
-                    {cat.skills.map((s) => s.name).join(' · ')}
+          {/* Experiencia */}
+          <div className="space-y-5">
+            <SectionTitle n="02" icon={<Briefcase size={28} />}>
+              {clean(t.experience.operationalEngagements)}
+            </SectionTitle>
+            {experiences.map((exp) => (
+              <div key={exp.id} className="rounded-[22px] bg-[var(--peach)] p-6 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h4 className="font-display uppercase text-3xl leading-none">
+                    {exp.role} <span className="opacity-60">· {exp.company}</span>
+                  </h4>
+                  <span className="text-[12px] opacity-75">
+                    {exp.period} | {exp.location}
                   </span>
                 </div>
+                <p className="text-[14px] leading-relaxed">{exp.description}</p>
+                <ul className="space-y-2 text-[14px] leading-snug">
+                  {exp.achievements.map((ach, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--ink)] shrink-0" />
+                      <span>{ach}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {exp.technologies.map((tech) => (
+                    <span key={tech} className="rounded-full border border-[var(--ink-60)] px-3 py-1 text-[12px]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Formación */}
+          <div className="space-y-5">
+            <SectionTitle n="03" icon={<GraduationCap size={28} />}>
+              {clean(t.experience.academicFoundation)}
+            </SectionTitle>
+            {/* Carrera + especializaciones (misma fuente que la sección Formación del sitio) */}
+            {[
+              ...(educations[0]
+                ? [{ key: educations[0].id, title: educations[0].degree, org: educations[0].institution, when: educations[0].period, note: educations[0].honors }]
+                : []),
+              ...CERTIFICATES.map((c) => ({ key: c.title, title: c.title, org: c.issuerLabel ?? ISSUERS[c.issuer].name, when: c.date, note: undefined as string | undefined })),
+            ].map((e) => (
+              <div key={e.key} className="rounded-[22px] bg-[var(--blue)] p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h4 className="font-display uppercase text-2xl sm:text-3xl leading-none">
+                    {e.title} <span className="opacity-60">· {e.org}</span>
+                  </h4>
+                  <span className="text-[12px] opacity-75">{e.when}</span>
+                </div>
+                {e.note && <p className="text-[13px] mt-2 opacity-80">{e.note}</p>}
+              </div>
+            ))}
+          </div>
+
+          {/* Habilidades */}
+          <div className="space-y-5">
+            <SectionTitle n="04">{clean(t.skills.sectionTag)}</SectionTitle>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {skillCategories.map((cat) => (
+                <div key={cat.id} className="rounded-[22px] bg-[var(--pink)] p-5 sm:p-6">
+                  <h4 className="font-display uppercase text-2xl leading-none mb-3">{cat.title}</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cat.skills.map((s) => (
+                      <span key={s.name} className="rounded-full border border-[var(--ink-60)] px-3 py-1 text-[12px] bg-[var(--ink-15)]">
+                        {s.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </div>

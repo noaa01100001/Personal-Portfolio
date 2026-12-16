@@ -22,3 +22,32 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 ::selection { background: #0e0e0e; color: #fff; }
+
+/* Scroll discreto y semi invisible para los modales */
+.soft-scroll { scrollbar-width: thin; scrollbar-color: rgba(14, 14, 14, 0.18) transparent; }
+.soft-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; }
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 14, 14, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.2s;
+}
+.soft-scroll:hover::-webkit-scrollbar-thumb { background: rgba(14, 14, 14, 0.38); background-clip: content-box; }
+
+/* Tema del sitio: claro por defecto, oscuro con data-site-theme="dark" en <html> */
+:root {
+  --paper: #ffffff; --ink: #0e0e0e;
+  --blue: #cfe3f5; --yellow: #fdf3bf; --peach: #fcbf9b; --pink: #fdd7e4;
+  --block: #0e0e0e; --btn: #0e0e0e; --btn-text: #ffffff;
+  --ink-15: rgba(14,14,14,.15); --ink-40: rgba(14,14,14,.4); --ink-60: rgba(14,14,14,.6); --ink-70: rgba(14,14,14,.7);
+}
+html[data-site-theme="dark"] {
+  --paper: #0b0b0c; --ink: #f3efe8;
+  --blue: #16212c; --yellow: #222010; --peach: #2d1c12; --pink: #2b1721;
+  --block: #17171a; --btn: #f3efe8; --btn-text: #0e0e0e;
+  --ink-15: rgba(243,239,232,.15); --ink-40: rgba(243,239,232,.4); --ink-60: rgba(243,239,232,.6); --ink-70: rgba(243,239,232,.7);
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); transition: background-color .3s, color .3s; }

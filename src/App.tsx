@@ -8,13 +8,13 @@ import { CustomizerModal } from './components/CustomizerModal';
 const AppContent: React.FC = () => {
   const { toastMessage } = usePortfolio();
   return (
-    <div className="min-h-screen bg-white text-[#0e0e0e]">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <Site />
       <ProjectModal />
       <ResumeModal />
       <CustomizerModal />
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[60] px-4 py-3 bg-[#0e0e0e] rounded-full text-xs text-white shadow-xl">
+        <div className="fixed bottom-6 right-6 z-[60] px-4 py-3 bg-[var(--block)] rounded-full text-xs text-white shadow-xl">
           {toastMessage}
         </div>
       )}

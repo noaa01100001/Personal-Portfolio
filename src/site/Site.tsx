@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  ArrowRight, ArrowUpRight, ArrowLeft, Menu, ChevronDown, Cpu, ShieldCheck, Sparkles, Users, Mail, Phone, Github, Linkedin, MapPin,
+  ArrowRight, ArrowUpRight, ArrowLeft, Menu, Moon, Sun, ChevronDown, Cpu, ShieldCheck, Sparkles, Users, Mail, Phone, Github, Linkedin, MapPin,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { SS } from './strings';
@@ -11,11 +11,11 @@ import { CERTIFICATES, ISSUERS } from './certificates';
 interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string; image?: string; fill?: boolean }
 
 const C = {
-  blue: '#cfe3f5',
-  yellow: '#fdf3bf',
-  peach: '#fcbf9b',
-  pink: '#fdd7e4',
-  ink: '#0e0e0e',
+  blue: 'var(--blue)',
+  yellow: 'var(--yellow)',
+  peach: 'var(--peach)',
+  pink: 'var(--pink)',
+  ink: 'var(--ink)',
   gold: '#fcd116',
 };
 
@@ -45,7 +45,7 @@ const Pill: React.FC<{ children: React.ReactNode; onClick?: () => void; href?: s
   children, onClick, href, light, className = '',
 }) => {
   const cls = `inline-flex items-center gap-3 rounded-full px-7 py-4 text-[15px] font-medium transition-transform hover:-translate-y-0.5 ${
-    light ? 'bg-white text-[#0e0e0e]' : 'bg-[#0e0e0e] text-white'
+    light ? 'bg-white text-[#0e0e0e]' : 'bg-[var(--btn)] text-[var(--btn-text)]'
   } ${className}`;
   return href ? (
     <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={cls}>
@@ -69,7 +69,7 @@ const Title: React.FC<{ lines: string[]; className?: string; color?: string; sid
 );
 
 const RoundBtn: React.FC<{ onClick: () => void; dir: 'l' | 'r' }> = ({ onClick, dir }) => (
-  <button onClick={onClick} className="w-12 h-12 rounded-full border border-[#0e0e0e] flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white transition-colors" aria-label={dir === 'l' ? 'prev' : 'next'}>
+  <button onClick={onClick} className="w-12 h-12 rounded-full border border-[var(--ink)] flex items-center justify-center hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors" aria-label={dir === 'l' ? 'prev' : 'next'}>
     {dir === 'l' ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
   </button>
 );
@@ -95,6 +95,16 @@ export const Site: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   useEffect(() => setActive(0), [tab]);
+
+  // Tema oscuro (opcional): se recuerda en localStorage y se aplica en <html>
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('site-theme') === 'dark'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.siteTheme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('site-theme', dark ? 'dark' : 'light'); } catch { /* sin storage */ }
+  }, [dark]);
+  const themeLabel = language === 'en' ? 'Dark mode' : language === 'fr' ? 'Mode sombre' : 'Modo oscuro';
 
   const cycleLang = () => setLanguage(language === 'es' ? 'en' : language === 'en' ? 'fr' : 'es');
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -127,10 +137,10 @@ export const Site: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white text-[#0e0e0e]">
+    <div className="bg-[var(--paper)] text-[var(--ink)] transition-colors duration-300">
       {/* Menú flotante (aparece al bajar) */}
       <div className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${stuck ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-6 pointer-events-none'}`}>
-        <nav className="flex items-center gap-1 bg-[#0e0e0e] text-white rounded-full p-1.5 shadow-xl">
+        <nav className="flex items-center gap-1 bg-[var(--block)] text-white rounded-full p-1.5 shadow-xl">
           <button onClick={() => scrollTo('top')} className="font-display text-2xl px-4 leading-none pt-1">
             AC®
           </button>
@@ -141,6 +151,9 @@ export const Site: React.FC = () => {
           ))}
           <button onClick={cycleLang} className="px-3 py-2 text-[13px] uppercase rounded-full bg-white/15">
             {language}
+          </button>
+          <button onClick={() => setDark((d) => !d)} aria-label={themeLabel} title={themeLabel} className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+            {dark ? <Sun size={15} /> : <Moon size={15} />}
           </button>
         </nav>
       </div>
@@ -170,6 +183,9 @@ export const Site: React.FC = () => {
               <button onClick={() => setIsResumeOpen(true)} className="hidden sm:block border border-white/60 rounded-full px-4 py-1.5 text-[12px] uppercase backdrop-blur-sm hover:bg-white/15">
                 CV
               </button>
+              <button onClick={() => setDark((d) => !d)} aria-label={themeLabel} title={themeLabel} className="w-9 h-9 flex items-center justify-center border border-white/60 rounded-full backdrop-blur-sm hover:bg-white/15">
+                {dark ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
               <Menu size={22} className="md:hidden" />
             </div>
           </div>
@@ -190,7 +206,7 @@ export const Site: React.FC = () => {
           {/* pestaña negra con CTA */}
           <button
             onClick={() => scrollTo('projects')}
-            className="absolute z-10 bottom-0 right-0 bg-[#0e0e0e] text-white rounded-tl-[28px] px-7 md:px-10 pt-6 pb-5 md:pb-6 flex items-center gap-3 text-[14px] hover:gap-5 transition-all"
+            className="absolute z-10 bottom-0 right-0 bg-[var(--block)] text-white rounded-tl-[28px] px-7 md:px-10 pt-6 pb-5 md:pb-6 flex items-center gap-3 text-[14px] hover:gap-5 transition-all"
           >
             {s.heroCta} <ArrowRight size={16} />
           </button>
@@ -199,7 +215,7 @@ export const Site: React.FC = () => {
         {/* cifras */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 px-4 md:px-12 py-10 md:py-14 max-w-[1500px] mx-auto">
           {profile.stats.map((st, i) => (
-            <Reveal key={st.label} delay={i * 0.1} className={`lg:px-8 ${i ? 'lg:border-l lg:border-[#0e0e0e]/40' : ''}`}>
+            <Reveal key={st.label} delay={i * 0.1} className={`lg:px-8 ${i ? 'lg:border-l lg:border-[var(--ink-40)]' : ''}`}>
               <p className="font-display uppercase text-[clamp(3rem,6vw,5.2rem)] leading-none">{st.value}</p>
               <p className="text-[12px] leading-snug mt-2 max-w-[240px] opacity-80">
                 {st.label}. {st.sublabel}
@@ -221,7 +237,7 @@ export const Site: React.FC = () => {
                 <button
                   key={k}
                   onClick={() => setTab(k)}
-                  className={`font-display uppercase text-3xl md:text-4xl tracking-wide pb-1 border-b-2 transition-opacity ${tab === k ? 'border-[#0e0e0e]' : 'border-transparent opacity-40 hover:opacity-70'}`}
+                  className={`font-display uppercase text-3xl md:text-4xl tracking-wide pb-1 border-b-2 transition-opacity ${tab === k ? 'border-[var(--ink)]' : 'border-transparent opacity-40 hover:opacity-70'}`}
                 >
                   {s.tabs[k]}
                 </button>
@@ -238,7 +254,7 @@ export const Site: React.FC = () => {
                 <div className="md:col-span-2 mt-4 flex flex-wrap items-center gap-3">
                   <span className="font-display uppercase text-3xl mr-2">{s.languages}</span>
                   {languages.map((l) => (
-                    <span key={l.name} className="border border-[#0e0e0e] rounded-full px-4 py-1.5 text-[14px] bg-white/50">
+                    <span key={l.name} className="border border-[var(--ink)] rounded-full px-4 py-1.5 text-[14px] bg-[var(--ink-15)]">
                       {l.name}
                     </span>
                   ))}
@@ -268,11 +284,11 @@ export const Site: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08, duration: 0.6 }}
                   className={`snap-start shrink-0 cursor-pointer transition-all duration-500 flex flex-col p-4 ${on ? 'w-[340px] md:w-[400px]' : 'w-[250px] md:w-[280px]'}`}
-                  style={{ background: on ? C.gold : 'transparent' }}
+                  style={{ background: on ? C.gold : 'transparent', color: on ? '#0e0e0e' : undefined }}
                 >
                   <p className="font-display text-6xl leading-none mb-3">{String(i + 1).padStart(2, '0')}</p>
                   <div
-                    className="h-[210px] md:h-[250px] flex items-center justify-center"
+                    className="h-[210px] md:h-[250px] flex items-center justify-center text-[#0e0e0e]"
                     style={{ background: (c.issuer && ISSUERS[c.issuer].tileBg) || TILE[i % TILE.length] }}
                   >
                     {c.image ? (
@@ -298,7 +314,7 @@ export const Site: React.FC = () => {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label="PDF"
-                        className="shrink-0 mt-1 w-9 h-9 -mr-1 rounded-full border border-[#0e0e0e] flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white transition-colors"
+                        className="shrink-0 mt-1 w-9 h-9 -mr-1 rounded-full border border-[var(--ink)] flex items-center justify-center hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
                       >
                         <ArrowUpRight size={18} />
                       </a>
@@ -375,14 +391,14 @@ export const Site: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 gap-x-12 gap-y-2">
             {skillCategories.map((c, i) => (
-              <Reveal key={c.id} delay={(i % 2) * 0.08} className="border-t border-[#0e0e0e] py-6 group">
+              <Reveal key={c.id} delay={(i % 2) * 0.08} className="border-t border-[var(--ink)] py-6 group">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display uppercase text-[2.6rem] md:text-5xl leading-[0.92] group-hover:text-[#d4407a] transition-colors">{c.title}</h3>
                 </div>
                 <p className="text-[12.5px] leading-snug mt-3 max-w-sm opacity-80">{c.description}</p>
                 <div className="flex flex-wrap gap-1.5 mt-4">
                   {c.skills.slice(0, 10).map((sk) => (
-                    <span key={sk.name} className="border border-[#0e0e0e]/70 rounded-full px-3 py-1 text-[11.5px]">
+                    <span key={sk.name} className="border border-[var(--ink-70)] rounded-full px-3 py-1 text-[11.5px]">
                       {sk.name}
                     </span>
                   ))}
@@ -395,7 +411,7 @@ export const Site: React.FC = () => {
 
       {/* ================= CONTACTO (azul) ================= */}
       <section id="contact" className="p-3 md:p-4" style={{ background: C.blue }}>
-        <div className="rounded-[28px] bg-[#0e0e0e] text-white px-6 md:px-12 py-16 md:py-24">
+        <div className="rounded-[28px] bg-[var(--block)] text-white px-6 md:px-12 py-16 md:py-24">
           <div className="max-w-[1500px] mx-auto">
             <Reveal>
               <h2 className="font-display uppercase leading-[0.84] text-[clamp(4rem,13vw,13rem)]">

@@ -35,7 +35,7 @@ export const ProjectModal: React.FC = () => {
       <ul className="space-y-2.5 text-[14px] leading-snug">
         {items.map((item, i) => (
           <li key={i} className="flex items-start gap-3">
-            <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0e0e0e] shrink-0" />
+            <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--ink)] shrink-0" />
             <span>{item}</span>
           </li>
         ))}
@@ -46,24 +46,24 @@ export const ProjectModal: React.FC = () => {
   return (
     <div
       id="project-detail-modal-overlay"
-      className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-3 sm:p-6 bg-[#0e0e0e]/60 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-3 sm:p-6 bg-[#0e0e0e]/60 backdrop-blur-sm overflow-y-auto soft-scroll"
       onClick={close}
     >
       <div
         id="project-detail-modal-content"
-        className="relative w-full max-w-5xl bg-white text-[#0e0e0e] rounded-[28px] shadow-2xl my-4 sm:my-8 max-h-[94vh] flex flex-col overflow-hidden"
+        className="relative w-full max-w-5xl bg-[var(--paper)] text-[var(--ink)] rounded-[28px] shadow-2xl my-4 sm:my-8 max-h-[94vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           id="close-project-modal-btn"
           onClick={close}
-          className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur border border-[#0e0e0e] flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white transition-colors"
+          className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-[var(--paper)] border border-[var(--ink)] flex items-center justify-center hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
           aria-label={m.closeAria}
         >
           <X size={18} />
         </button>
 
-        <div className="overflow-y-auto">
+        <div className="overflow-y-auto soft-scroll">
           {/* Portada */}
           <div className="relative h-[240px] sm:h-[340px] bg-[#222]">
             <img src={p.image} alt={p.title} className="absolute inset-0 w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -73,7 +73,7 @@ export const ProjectModal: React.FC = () => {
               <span className="bg-white/25 backdrop-blur-md rounded-full px-3 py-1">★ {p.year}</span>
             </div>
             {p.impactMetric && (
-              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/90 backdrop-blur rounded-full px-4 py-2 text-[12px] font-medium flex items-center gap-2">
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/90 text-[#0e0e0e] backdrop-blur rounded-full px-4 py-2 text-[12px] font-medium flex items-center gap-2">
                 <Zap size={14} className="shrink-0" />
                 <span className="truncate">{p.impactMetric}</span>
               </div>
@@ -94,7 +94,7 @@ export const ProjectModal: React.FC = () => {
                   href={visitUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#0e0e0e] text-white px-8 py-4 text-[15px] font-medium transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-3 rounded-full bg-[var(--btn)] text-[var(--btn-text)] px-8 py-4 text-[15px] font-medium transition-transform hover:-translate-y-0.5"
                 >
                   {m.visit} <ArrowUpRight size={18} />
                 </a>
@@ -102,31 +102,31 @@ export const ProjectModal: React.FC = () => {
             </div>
 
             {/* Descripción */}
-            <div className="grid md:grid-cols-[minmax(160px,240px)_1fr] gap-4 md:gap-10 border-t border-[#0e0e0e] pt-6">
+            <div className="grid md:grid-cols-[minmax(160px,240px)_1fr] gap-4 md:gap-10 border-t border-[var(--ink)] pt-6">
               <h3 className="font-display uppercase text-3xl leading-none">{m.archOverview.replace(/\s*\/\/\s*$/, '')}</h3>
               <p className="text-[15px] leading-relaxed">{p.longDescription || p.description}</p>
             </div>
 
             {/* Arquitectura y funciones */}
             <div className="grid md:grid-cols-2 gap-4">
-              <List title={m.archHighlights} items={p.architectureHighlights} bg="#fdf3bf" />
-              <List title={m.capabilitySpec} items={p.keyFeatures} bg="#fdd7e4" />
+              <List title={m.archHighlights} items={p.architectureHighlights} bg="var(--yellow)" />
+              <List title={m.capabilitySpec} items={p.keyFeatures} bg="var(--pink)" />
             </div>
 
             {/* Desafío */}
             {p.challengesSolved && (
-              <div className="rounded-[22px] p-6 md:p-7 bg-[#cfe3f5]">
+              <div className="rounded-[22px] p-6 md:p-7 bg-[var(--blue)]">
                 <h4 className="font-display uppercase text-3xl leading-none mb-3">{m.engineeringChallenge}</h4>
                 <p className="text-[14px] leading-relaxed">{p.challengesSolved}</p>
               </div>
             )}
 
             {/* Stack */}
-            <div className="border-t border-[#0e0e0e] pt-6">
+            <div className="border-t border-[var(--ink)] pt-6">
               <h3 className="font-display uppercase text-3xl leading-none mb-4">{m.stackComponents}</h3>
               <div className="flex flex-wrap gap-2">
                 {p.tags.map((tag) => (
-                  <span key={tag} className="border border-[#0e0e0e]/70 rounded-full px-4 py-1.5 text-[13px]">
+                  <span key={tag} className="border border-[var(--ink-70)] rounded-full px-4 py-1.5 text-[13px]">
                     {tag}
                   </span>
                 ))}
