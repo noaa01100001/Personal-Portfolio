@@ -46,13 +46,13 @@ export const initialPortfolioData: PortfolioData = {
       },
       {
         label: "Especializaciones",
-        value: "8+",
+        value: "6+",
         sublabel: "Scrum Master, GCP & Python"
       },
       {
         label: "Proyectos Clave",
         value: "5+",
-        sublabel: "Grotix, Livria, VolunTrack, Raves, y más"
+        sublabel: "AuxIA, Grotix, Livria, VolunTrack, Raves, y más"
       },
       {
         label: "Idiomas",
@@ -101,8 +101,73 @@ export const initialPortfolioData: PortfolioData = {
   },
   projects: [
     {
+      id: "project-waqta-auxia-fullstack",
+      title: "Waqta Labs - AuxIA — Gestión de Emergencias con IA y Blockchain",
+      tagline: "Plataforma para priorizar zonas afectadas, distribuir recursos limitados y verificar cada entrega ante desastres en el Perú.",
+      description: "AuxIA (Auxilio Inteligente) prioriza zonas afectadas por emergencias con IA, recomienda la distribución según el inventario real y registra cada entrega con evidencia verificable en Blockchain.",
+      longDescription: "AuxIA es el producto de Waqta Labs, una startup que aplica Inteligencia Artificial y Blockchain a problemas de alto impacto social. Resuelve cómo priorizar, distribuir y dar trazabilidad a la ayuda humanitaria cuando la información de campo llega fragmentada y los recursos son limitados. Procesa reportes en lenguaje natural, calcula un score de urgencia por zona, recomienda una distribución limitada por el stock disponible y exige aprobación humana antes de ejecutarla. Cada entrega queda respaldada por un hash en Blockchain, sin almacenar datos personales sensibles. Proyecto del curso Arquitecturas de Software Emergentes (UPC, 2026).",
+      category: "fullstack",
+      tags: ["Java & Spring Boot","Python & FastAPI","Flutter","React & Vite","Solidity & Hardhat","PostgreSQL (Neon)","Azure","Domain-Driven Design"],
+      image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1200&q=80",
+      featured: true,
+      year: "2026",
+      impactMetric: "Priorización con IA y entregas verificables en Blockchain",
+      liveUrl: "https://site-two-mu-26.vercel.app",
+      githubUrl: "https://github.com/orgs/Waqta-Labs/repositories",
+      architectureHighlights: ["Backend API en Java 21 y Spring Boot, con Swagger/OpenAPI, desplegado en Azure App Service","Servicio de IA en Python (FastAPI) para estructurar reportes (NLP) y calcular el score de urgencia","Smart contract DeliveryRegistry (Solidity y Hardhat) en la red de pruebas Sepolia para registrar hashes de entregas","Diseño estratégico con Domain-Driven Design: cinco bounded contexts y arquitectura documentada con C4"],
+      keyFeatures: ["Priorización de zonas por gravedad, familias afectadas, población vulnerable y tiempo sin atención","Recomendación de distribución limitada por el inventario real, con aprobación humana obligatoria","Aplicación móvil de campo (Flutter): SOS, seguimiento del reporte y misiones priorizadas","Verificación de entregas con QR, firma, foto y sello en Blockchain"],
+      challengesSolved: "Combinar IA, optimización y Blockchain en una arquitectura multicomponente donde la decisión final sigue siendo humana y la trazabilidad no expone datos personales."
+    },
+    {
+      id: "project-waqta-auxia-landing",
+      title: "AuxIA LP — Landing Page de Auxilio Inteligente",
+      tagline: "Landing page oficial de AuxIA para presentar la plataforma de gestión de emergencias con IA y Blockchain.",
+      description: "Portal web que presenta la propuesta de AuxIA, sus funciones y sus aplicaciones para ciudadanos y brigadistas.",
+      longDescription: "Landing page institucional de AuxIA (Waqta Labs), construida con HTML5, CSS3 y JavaScript y publicada en Vercel. Presenta el problema, la propuesta de valor y las aplicaciones web y móvil de la plataforma. Su diseño parte de los wireframes y mock-ups elaborados en el proceso de UX del proyecto.",
+      category: "frontend",
+      tags: ["HTML5","CSS3","JavaScript","Vercel","Landing Page","UX Design"],
+      image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80",
+      featured: true,
+      year: "2026",
+      impactMetric: "Landing page publicada en Vercel",
+      liveUrl: "https://site-two-mu-26.vercel.app",
+      githubUrl: "https://github.com/Waqta-Labs/site",
+      architectureHighlights: ["Sitio estático en HTML5, CSS3 y JavaScript sin dependencias de framework","Despliegue continuo en Vercel desde el repositorio de la organización Waqta-Labs","Diseño basado en wireframes y mock-ups de las vistas hero, funciones y aplicaciones"],
+      keyFeatures: ["Presentación clara del problema y la propuesta de valor de AuxIA","Secciones para las aplicaciones de ciudadano y brigadista","Diseño responsivo"],
+      challengesSolved: "Traducir una propuesta técnica compleja (IA, Blockchain, gestión de emergencias) a un mensaje claro para ciudadanos y autoridades."
+    },
+    
+        {
+      id: "project-4",
+      title: "QA Test Automation & Verification — Mandü (Visma)",
+      tagline: "Estrategias de aseguramiento de calidad con pruebas manuales y automatizadas con Cypress y Selenium.",
+      description: "Validación funcional, diseño de matrices de prueba, automatización E2E y gestión de defectos en Jira para plataformas empresariales de gestión de talento.",
+      longDescription: "Como QA Trainee en Mandü (empresa del grupo Visma), participo en todo el ciclo de vida de aseguramiento de calidad de software: desde el diseño y documentación de casos de prueba hasta la automatización con Cypress y Selenium y el seguimiento de incidencias con Scrum.",
+      category: "fullstack",
+      tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      featured: false,
+      year: "2026",
+      impactMetric: "Reducción de tiempos de validación y aumento de cobertura de regresión",
+      liveUrl: "https://manduet.com",
+      githubUrl: "https://github.com/noaa01100001/QA-Automatization-Showcase",
+      architectureHighlights: [
+        "Diseño y documentación exhaustiva de casos de prueba para validación previa a despliegues en producción",
+        "Desarrollo y mantenimiento de pruebas automatizadas con Cypress y Selenium para cobertura de regresión",
+        "Gestión y seguimiento del ciclo de vida de bugs en Jira colaborando con desarrolladores y product owners",
+        "Participación integral en ceremonias Scrum: sprint planning, refinamientos y retrospectivas"
+      ],
+      keyFeatures: [
+        "Planes de prueba estructurados y matrices de cobertura funcional",
+        "Suites de regresión automatizadas para validación ágil",
+        "Reportes detallados de incidencias con evidencia técnica y pasos reproducibles",
+        "Verificación rigurosa de correcciones y testing exploratorio"
+      ],
+      challengesSolved: "Integración de validaciones automatizadas en flujos críticos para detectar defectos de manera temprana y acelerar los ciclos de entrega continua."
+    },
+    {
       id: "project-celevigrotix-fullstack",
-      title: "Grotix — Plataforma Agrotech & Ecosistema IoT",
+      title: "Celevi - Grotix — Plataforma Agrotech & Ecosistema IoT",
       tagline: "Ecosistema inteligente para monitoreo y automatización de cultivos con telemetría IoT, sensores y arquitectura distribuida.",
       description: "Plataforma Agrotech integral para la monitorización de cultivos e invernaderos en tiempo real, gestión de microclimas y optimización de recursos mediante IoT y analítica.",
       longDescription: "Grotix fue diseñado como una solución tecnológica agropecuaria para el monitoreo y control automatizado de cultivos. Desarrollado con una arquitectura limpia y modular, procesa telemetría en tiempo real de sensores (humedad de suelo, temperatura, pH y radiación lumínica), coordina actuadores de riego inteligente y expone APIs REST seguras para paneles analíticos y aplicaciones multiplataforma.",
@@ -130,7 +195,7 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "project-celevigrotix-landing",
-      title: "Grotix Landing Page — Portal Agrotech",
+      title: "Grotix LP — Portal Agrotech",
       tagline: "Landing page oficial de Grotix para la presentación del ecosistema Agrotech, captación y showcase de sensores IoT.",
       description: "Portal web de alta conversión y diseño responsivo para exponer la propuesta tecnológica de Grotix: monitoreo inteligente de cultivos, hardware IoT y planes para productores.",
       longDescription: "Desarrollo frontend de la landing page institucional de Grotix (https://celevigrotix.github.io/Grotix_LandingPage/), implementando un sistema de diseño moderno con identidad 'Agro-Tech', navegación intuitiva, presentación interactiva de funcionalidades y optimización exhaustiva de rendimiento 'mobile-first'.",
@@ -158,7 +223,7 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "project-1-fullstack",
-      title: "Livria — Ecosistema Digital de Libros (Full-Stack & Web)",
+      title: "Defontes - Livria — Ecosistema Digital de Libros (Full-Stack & Web)",
       tagline: "Ecosistema multiplataforma con aplicación web en Vue 3/Vite, app móvil Flutter, panel Jetpack Compose y backend .NET (C#).",
       description: "Ecosistema full-stack integral diseñado para la gestión, catálogo y adquisición de libros con Clean Architecture, servicios REST documentados en OpenAPI/Swagger y validación funcional exhaustiva.",
       longDescription: "Livria fue desarrollado como un ecosistema multiplataforma modular para conectar lectores y distribuidores. Integra una aplicación web completa con Vue 3 y Vite, una app móvil nativa en Flutter para usuarios finales y un panel administrativo en Jetpack Compose para moderación, todo respaldado por una API robusta en C# (.NET).",
@@ -186,7 +251,7 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "project-1-landing",
-      title: "Livria Landing Page — Portal de Lanzamiento",
+      title: "Livria LP — Portal de Lanzamiento",
       tagline: "Landing page oficial de Livria diseñada en Vue 3 y Vite para la presentación de la plataforma.",
       description: "Landing page moderna y responsiva orientada a la presentación de funcionalidades de Livria, atracción de lectores y enlace a descargas multiplataforma.",
       longDescription: "Diseño y desarrollo de la landing page de Livria, enfocada en la conversión de usuarios, exhibición del catálogo editorial y demostración de las aplicaciones móviles y web.",
@@ -223,7 +288,7 @@ export const initialPortfolioData: PortfolioData = {
       year: "2024",
       impactMetric: "Arquitectura DDD para trazabilidad y medición de impacto social",
       liveUrl: "https://wasi-masi.github.io/Voluntrack-LandingPage",
-      githubUrl: "https://github.com/wasi-masi/Voluntrack-LandingPage",
+      githubUrl: "https://github.com/orgs/Wasi-Masi/repositories",
       architectureHighlights: [
         "Frontend modular y reactivo en Angular con control estricto de componentes y validaciones de usuario",
         "Lógica de negocio en Java implementando Domain-Driven Design (DDD) y principios SOLID",
@@ -265,35 +330,8 @@ export const initialPortfolioData: PortfolioData = {
         "Navegación instantánea y rendimiento sobresaliente en navegadores modernos"
       ],
       challengesSolved: "Optimización de assets multimedia y transiciones visuales asegurando tiempos de carga menores a 1 segundo y puntuación máxima en accesibilidad."
-    },
-    {
-      id: "project-4",
-      title: "QA Test Automation & Verification — Mandü (Visma)",
-      tagline: "Estrategias de aseguramiento de calidad con pruebas manuales y automatizadas con Cypress y Selenium.",
-      description: "Validación funcional, diseño de matrices de prueba, automatización E2E y gestión de defectos en Jira para plataformas empresariales de gestión de talento.",
-      longDescription: "Como QA Trainee en Mandü (empresa del grupo Visma), participo en todo el ciclo de vida de aseguramiento de calidad de software: desde el diseño y documentación de casos de prueba hasta la automatización con Cypress y Selenium y el seguimiento de incidencias con Scrum.",
-      category: "fullstack",
-      tags: ["Cypress", "Selenium", "Jira", "Scrum", "Manual Testing", "Test Automation", "Regression Testing", "Bug Tracking"],
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      featured: false,
-      year: "2026",
-      impactMetric: "Reducción de tiempos de validación y aumento de cobertura de regresión",
-      liveUrl: "https://manduet.com",
-      githubUrl: "https://github.com",
-      architectureHighlights: [
-        "Diseño y documentación exhaustiva de casos de prueba para validación previa a despliegues en producción",
-        "Desarrollo y mantenimiento de pruebas automatizadas con Cypress y Selenium para cobertura de regresión",
-        "Gestión y seguimiento del ciclo de vida de bugs en Jira colaborando con desarrolladores y product owners",
-        "Participación integral en ceremonias Scrum: sprint planning, refinamientos y retrospectivas"
-      ],
-      keyFeatures: [
-        "Planes de prueba estructurados y matrices de cobertura funcional",
-        "Suites de regresión automatizadas para validación ágil",
-        "Reportes detallados de incidencias con evidencia técnica y pasos reproducibles",
-        "Verificación rigurosa de correcciones y testing exploratorio"
-      ],
-      challengesSolved: "Integración de validaciones automatizadas en flujos críticos para detectar defectos de manera temprana y acelerar los ciclos de entrega continua."
     }
+
   ],
   skillCategories: [
     {

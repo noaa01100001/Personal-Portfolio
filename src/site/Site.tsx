@@ -78,7 +78,9 @@ const RoundBtn: React.FC<{ onClick: () => void; dir: 'l' | 'r' }> = ({ onClick, 
 export const Site: React.FC = () => {
   const { data, language, setLanguage, setSelectedProject, setIsResumeOpen } = usePortfolio();
   const s = SS[language];
-  const { profile, projects, skillCategories, experiences, educations } = data;
+  const { profile, skillCategories, experiences, educations } = data;
+  // Más recientes primero (el orden original desempata)
+  const projects = useMemo(() => [...data.projects].sort((a, b) => Number(b.year) - Number(a.year)), [data.projects]);
 
   const [tab, setTab] = useState<'profile' | 'education' | 'experience'>('profile');
   const [active, setActive] = useState(1);
@@ -300,9 +302,7 @@ export const Site: React.FC = () => {
                       >
                         <ArrowUpRight size={18} />
                       </a>
-                    ) : (
-                      on && tab === 'profile' && <ArrowUpRight size={22} className="shrink-0 mt-1" />
-                    )}
+                    ) : null}
                   </div>
                   {c.meta && <p className="text-[12px] opacity-70 mt-1">{c.meta}</p>}
                   {c.body && <p className={`text-[11.5px] leading-snug mt-2 overflow-hidden transition-all duration-500 ${on ? 'max-h-48 opacity-100' : 'max-h-[3.3rem] opacity-70'}`}>{c.body}</p>}
@@ -330,16 +330,10 @@ export const Site: React.FC = () => {
 
           <div ref={projRef} className="flex gap-5 overflow-x-auto no-scrollbar snap-x pb-2 -mr-5 md:-mr-12 pr-5 md:pr-12">
             {projects.map((p: ProjectItem, i) => {
-              // Fullstack → su GitHub; el resto → sitio en vivo. Sin enlace útil → ficha (modal)
-              const href = p.category === 'fullstack' ? p.githubUrl : p.liveUrl;
-              const direct = !!href && href !== 'https://github.com';
               return (
-              <motion.a
+              <motion.button
                 key={p.id}
-                href={direct ? href : undefined}
-                target={direct ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                onClick={direct ? undefined : () => setSelectedProject(p)}
+                onClick={() => setSelectedProject(p)}
                 initial={{ opacity: 0, x: 60 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '0px -5% 0px 0px' }}
@@ -359,7 +353,7 @@ export const Site: React.FC = () => {
                     {s.viewProject} <ArrowRight size={14} />
                   </span>
                 </div>
-              </motion.a>
+              </motion.button>
               );
             })}
           </div>

@@ -35,6 +35,8 @@ export const ProjectModal: React.FC = () => {
 
   if (!selectedProject) return null;
 
+  const visitUrl = selectedProject.category === 'fullstack' ? selectedProject.githubUrl : selectedProject.liveUrl;
+
   return (
     <div
       id="project-detail-modal-overlay"
@@ -58,7 +60,7 @@ export const ProjectModal: React.FC = () => {
             </span>
             <span className="text-xs text-neutral-400 flex items-center gap-1.5 uppercase">
               <Calendar className="w-3.5 h-3.5 text-neutral-500" />
-              {t.modal.specYear} // {selectedProject.year}
+              {t.projectModal.specYear} {selectedProject.year}
             </span>
           </div>
 
@@ -77,7 +79,7 @@ export const ProjectModal: React.FC = () => {
           {/* Title & Tagline */}
           <div>
             <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FF4E00] font-bold mb-2">
-              {t.modal.projectDossier}
+              {t.projectModal.dossierTag}
             </div>
             <h2 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tight font-sans">
               {selectedProject.title}
@@ -104,39 +106,26 @@ export const ProjectModal: React.FC = () => {
             )}
           </div>
 
-          {/* Primary Action Links */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-xs">
-            {selectedProject.liveUrl && (
+          {/* Visitar: fullstack → repositorio; landing/frontend → sitio en vivo */}
+          {visitUrl && (
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-xs">
               <a
-                id="modal-live-link"
-                href={selectedProject.liveUrl}
+                id="modal-visit-link"
+                href={visitUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 bg-[#FF4E00] text-black font-bold uppercase tracking-widest hover:bg-[#ff6a26] transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 bg-[#FF4E00] text-black font-bold uppercase tracking-widest hover:bg-[#ff6a26] transition-colors min-h-[44px]"
               >
-                <span>{t.modal.launchDeployment}</span>
+                <span>{t.projectModal.visit}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
-            )}
-
-            {selectedProject.githubUrl && (
-              <a
-                id="modal-github-link"
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 border border-white/20 hover:border-white text-white uppercase tracking-widest transition-colors min-h-[44px]"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>{t.modal.inspectSource}</span>
-              </a>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Detailed Narrative */}
           <div className="space-y-3 pt-4 border-t border-white/10">
             <div className="text-xs font-mono font-bold uppercase tracking-widest text-neutral-500">
-              {t.modal.architecturalOverview}
+              {t.projectModal.archOverview}
             </div>
             <p className={`text-sm sm:text-base leading-relaxed font-light ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
               {selectedProject.longDescription || selectedProject.description}
@@ -150,7 +139,7 @@ export const ProjectModal: React.FC = () => {
             }`}>
               <h4 className="font-mono font-bold text-xs uppercase tracking-wider text-white mb-4 flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-[#FF4E00]" />
-                <span>{t.modal.architectureHighlights}</span>
+                <span>{t.projectModal.archHighlights}</span>
               </h4>
               <ul className="space-y-2.5 text-xs font-mono">
                 {selectedProject.architectureHighlights.map((item, idx) => (
@@ -167,7 +156,7 @@ export const ProjectModal: React.FC = () => {
             }`}>
               <h4 className="font-mono font-bold text-xs uppercase tracking-wider text-white mb-4 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#FF4E00]" />
-                <span>{t.modal.capabilitySpec}</span>
+                <span>{t.projectModal.capabilitySpec}</span>
               </h4>
               <ul className="space-y-2.5 text-xs font-mono">
                 {selectedProject.keyFeatures.map((item, idx) => (
@@ -185,7 +174,7 @@ export const ProjectModal: React.FC = () => {
             <div className="p-5 sm:p-6 border border-[#FF4E00]/30 bg-[#FF4E00]/5">
               <h4 className="font-mono font-bold text-xs uppercase tracking-wider text-[#FF4E00] mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#FF4E00]" />
-                <span>{t.modal.engineeringChallenge}</span>
+                <span>{t.projectModal.engineeringChallenge}</span>
               </h4>
               <p className={`text-xs sm:text-sm leading-relaxed font-light ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
                 {selectedProject.challengesSolved}
@@ -197,7 +186,7 @@ export const ProjectModal: React.FC = () => {
           <div className="space-y-3 pt-2">
             <div className="text-xs font-mono font-bold uppercase tracking-widest text-neutral-500 flex items-center gap-2">
               <Tag className="w-3.5 h-3.5" />
-              <span>{t.modal.stackComponents}</span>
+              <span>{t.projectModal.stackComponents}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {selectedProject.tags.map((tag) => (
@@ -221,7 +210,7 @@ export const ProjectModal: React.FC = () => {
             onClick={() => setSelectedProject(null)}
             className="px-6 py-2.5 border border-white/20 hover:border-white text-white uppercase tracking-wider transition-colors min-h-[40px]"
           >
-            {t.modal.dismissDossier}
+            {t.projectModal.dismiss}
           </button>
         </div>
 
