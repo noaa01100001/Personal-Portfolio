@@ -1,3 +1,4 @@
+import { asset } from '../utils/asset';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -121,11 +122,11 @@ export const Site: React.FC = () => {
       const degree = educations[0];
       return [
         { title: degree.degree, meta: degree.period, body: `${degree.institution}${degree.honors ? ' · ' + degree.honors : ''}`, icon: 'Sparkles', issuer: 'upc' },
-        ...CERTIFICATES.map((c) => ({ title: c.title, meta: `${c.issuerLabel ?? ISSUERS[c.issuer].name} · ${c.date}`, body: '', icon: 'Sparkles', issuer: c.issuer as string, pdf: c.pdf ? `/certificates/${c.pdf}` : c.url, image: c.image })),
+        ...CERTIFICATES.map((c) => ({ title: c.title, meta: `${c.issuerLabel ?? ISSUERS[c.issuer].name} · ${c.date}`, body: '', icon: 'Sparkles', issuer: c.issuer as string, pdf: c.pdf ? asset(`certificates/${c.pdf}`) : c.url, image: c.image && asset(c.image) })),
       ];
     }
     if (tab === 'experience')
-      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu', ...(/mand/i.test(e.company) ? { image: '/logos/mandu.jpg', fill: true } : /fortunato/i.test(e.company) ? { image: '/logos/fortunato.jpg', fill: true } : {}) }));
+      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu', ...(/mand/i.test(e.company) ? { image: asset('logos/mandu.jpg'), fill: true } : /fortunato/i.test(e.company) ? { image: asset('logos/fortunato.jpg'), fill: true } : {}) }));
     return profile.coreValues.map((v) => ({ title: v.title, meta: '', body: v.description, icon: v.icon }));
   }, [tab, educations, experiences, profile.coreValues]);
 
@@ -263,7 +264,7 @@ export const Site: React.FC = () => {
               )}
               </div>
               <img
-                src="/ainhoa.png"
+                src={asset('ainhoa.png')}
                 alt={profile.name}
                 className="w-36 md:w-44 aspect-[6/7] object-cover rounded-[28px] border-2 border-[var(--ink)] shrink-0"
               />
@@ -302,7 +303,7 @@ export const Site: React.FC = () => {
                       <img src={c.image} alt={c.title} className={c.fill ? 'h-full w-full object-cover' : 'h-full w-auto max-w-full object-contain p-3'} loading="lazy" />
                     ) : c.issuer ? (
                       ISSUERS[c.issuer].logo ? (
-                        <img src={ISSUERS[c.issuer].logo} alt={ISSUERS[c.issuer].name} className="h-24 md:h-28 w-auto max-w-[75%] object-contain" loading="lazy" />
+                        <img src={asset(ISSUERS[c.issuer].logo)} alt={ISSUERS[c.issuer].name} className="h-24 md:h-28 w-auto max-w-[75%] object-contain" loading="lazy" />
                       ) : (
                         <span className="font-display text-7xl md:text-8xl leading-none" style={{ color: ISSUERS[c.issuer].color }}>
                           {ISSUERS[c.issuer].badge}

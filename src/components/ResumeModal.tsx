@@ -1,3 +1,4 @@
+import { asset } from '../utils/asset';
 import React, { useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CERTIFICATES, ISSUERS } from '../site/certificates';
@@ -55,7 +56,7 @@ export const ResumeModal: React.FC = () => {
           <div className="flex items-center gap-2">
             <a
               id="print-resume-btn"
-              href={`/cv/CV_Ainhoa_Castillo_${language}.pdf`}
+              href={asset(`cv/CV_Ainhoa_Castillo_${language}.pdf`)}
               download
               className={pill}
             >
