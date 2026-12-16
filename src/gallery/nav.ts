@@ -23,3 +23,12 @@ export const scrollTo = (v: number) => {
   nav.target = clamp(v);
 };
 export const frameDistance = (i: number) => FIRST_Z + i * SPACING - 3;
+
+// Salto directo a una posición con ?z=NN (útil para pruebas y capturas)
+if (typeof window !== 'undefined') {
+  const z = new URLSearchParams(window.location.search).get('z');
+  if (z) {
+    nav.target = Number(z);
+    nav.current = Number(z);
+  }
+}

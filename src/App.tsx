@@ -29,13 +29,14 @@ const GalleryApp: React.FC = () => {
   }, [infoOpen, selectedProject, isResumeOpen, isCustomizerOpen]);
 
   return (
-    <div className="dark bg-[#030303] text-[#FAFAFA] min-h-screen overflow-hidden">
-      <GalleryScene projects={data.projects} onSelect={setSelectedProject} onActive={onActive} />
+    <div className="dark bg-[#efe6d8] text-[#2a1d16] min-h-screen overflow-hidden">
+      <GalleryScene projects={data.projects} skills={data.skillCategories} onSelect={setSelectedProject} onActive={onActive} />
       <GalleryOverlay
         name={data.profile.name}
         role={data.profile.role}
         email={data.profile.email}
         projects={data.projects}
+        skills={data.skillCategories}
         active={active}
         progress={progress}
         language={language}
@@ -46,7 +47,7 @@ const GalleryApp: React.FC = () => {
       />
 
       {infoOpen && (
-        <div className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-md overflow-y-auto">
+        <div className="fixed inset-0 z-40 text-[#FAFAFA] bg-[#050505]/95 backdrop-blur-md overflow-y-auto">
           <button
             onClick={() => setInfoOpen(false)}
             className="fixed top-5 right-5 md:top-8 md:right-8 z-50 p-2 border border-white/30 hover:bg-white hover:text-black transition-colors"
