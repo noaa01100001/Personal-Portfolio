@@ -6,6 +6,9 @@ import {
 import { usePortfolio } from '../context/PortfolioContext';
 import { SS } from './strings';
 import { ProjectItem } from '../types';
+import { CERTIFICATES, ISSUERS } from './certificates';
+
+interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string }
 
 const C = {
   blue: '#cfe3f5',
@@ -100,9 +103,14 @@ export const Site: React.FC = () => {
   const phone = profile.socialLinks.find((l) => l.platform === 'phone');
 
   // Tarjetas numeradas del bloque "Sobre mí" según la pestaña
-  const cards = useMemo(() => {
-    if (tab === 'education')
-      return educations.map((e) => ({ title: e.degree, meta: e.period, body: `${e.institution}${e.honors ? ' · ' + e.honors : ''}`, icon: 'Sparkles' }));
+  const cards = useMemo<InfoCard[]>(() => {
+    if (tab === 'education') {
+      const degree = educations[0];
+      return [
+        { title: degree.degree, meta: degree.period, body: `${degree.institution}${degree.honors ? ' · ' + degree.honors : ''}`, icon: 'Sparkles', issuer: 'upc' },
+        ...CERTIFICATES.map((c) => ({ title: c.title, meta: `${ISSUERS[c.issuer].name} · ${c.date}`, body: '', icon: 'Sparkles', issuer: c.issuer as string, pdf: `/certificates/${c.pdf}` })),
+      ];
+    }
     if (tab === 'experience')
       return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu' }));
     return profile.coreValues.map((v) => ({ title: v.title, meta: '', body: v.description, icon: v.icon }));
@@ -258,14 +266,37 @@ export const Site: React.FC = () => {
                     className="h-[210px] md:h-[250px] flex items-center justify-center"
                     style={{ background: TILE[i % TILE.length] }}
                   >
-                    {ICONS[c.icon] ?? <Sparkles size={56} strokeWidth={1.2} />}
+                    {c.issuer ? (
+                      ISSUERS[c.issuer].logo ? (
+                        <img src={ISSUERS[c.issuer].logo} alt={ISSUERS[c.issuer].name} className="h-24 w-24 md:h-28 md:w-28 object-contain" loading="lazy" />
+                      ) : (
+                        <span className="font-display text-7xl md:text-8xl leading-none" style={{ color: ISSUERS[c.issuer].color }}>
+                          {ISSUERS[c.issuer].badge}
+                        </span>
+                      )
+                    ) : (
+                      ICONS[c.icon] ?? <Sparkles size={56} strokeWidth={1.2} />
+                    )}
                   </div>
                   <div className="flex items-start justify-between gap-3 mt-3">
                     <h3 className="font-display uppercase text-3xl md:text-[2rem] leading-[0.95]">{c.title}</h3>
-                    {on && <ArrowUpRight size={22} className="shrink-0 mt-1" />}
+                    {c.pdf ? (
+                      <a
+                        href={c.pdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label="PDF"
+                        className="shrink-0 mt-1 w-9 h-9 -mr-1 rounded-full border border-[#0e0e0e] flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white transition-colors"
+                      >
+                        <ArrowUpRight size={18} />
+                      </a>
+                    ) : (
+                      on && <ArrowUpRight size={22} className="shrink-0 mt-1" />
+                    )}
                   </div>
                   {c.meta && <p className="text-[12px] opacity-70 mt-1">{c.meta}</p>}
-                  <p className={`text-[11.5px] leading-snug mt-2 overflow-hidden transition-all duration-500 ${on ? 'max-h-48 opacity-100' : 'max-h-[3.3rem] opacity-70'}`}>{c.body}</p>
+                  {c.body && <p className={`text-[11.5px] leading-snug mt-2 overflow-hidden transition-all duration-500 ${on ? 'max-h-48 opacity-100' : 'max-h-[3.3rem] opacity-70'}`}>{c.body}</p>}
                 </motion.article>
               );
             })}
