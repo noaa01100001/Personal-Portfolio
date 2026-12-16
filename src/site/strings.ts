@@ -18,6 +18,7 @@ export interface SiteStrings {
   contactCta: string;
   rights: string;
   menu: string;
+  languages: string;
 }
 
 export const SS: Record<Language, SiteStrings> = {
@@ -39,6 +40,7 @@ export const SS: Record<Language, SiteStrings> = {
     contactCta: 'Escribir un correo',
     rights: 'Todos los derechos reservados',
     menu: 'Menú',
+    languages: 'Idiomas',
   },
   en: {
     nav: { about: 'About', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
@@ -58,6 +60,7 @@ export const SS: Record<Language, SiteStrings> = {
     contactCta: 'Send an email',
     rights: 'All rights reserved',
     menu: 'Menu',
+    languages: 'Languages',
   },
   fr: {
     nav: { about: 'À propos', projects: 'Projets', skills: 'Compétences', contact: 'Contact' },
@@ -77,5 +80,6 @@ export const SS: Record<Language, SiteStrings> = {
     contactCta: 'Envoyer un e-mail',
     rights: 'Tous droits réservés',
     menu: 'Menu',
+    languages: 'Langues',
   },
 };

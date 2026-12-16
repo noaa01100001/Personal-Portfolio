@@ -8,7 +8,7 @@ import { SS } from './strings';
 import { ProjectItem } from '../types';
 import { CERTIFICATES, ISSUERS } from './certificates';
 
-interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string; image?: string }
+interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string; image?: string; fill?: boolean }
 
 const C = {
   blue: '#cfe3f5',
@@ -98,6 +98,7 @@ export const Site: React.FC = () => {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   const scrollRow = (ref: React.RefObject<HTMLDivElement | null>, dir: number) => ref.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
 
+  const languages = skillCategories.flatMap((c) => c.skills).filter((k) => k.category === 'Idiomas');
   const github = profile.socialLinks.find((l) => l.platform === 'github');
   const linkedin = profile.socialLinks.find((l) => l.platform === 'linkedin');
   const phone = profile.socialLinks.find((l) => l.platform === 'phone');
@@ -112,7 +113,7 @@ export const Site: React.FC = () => {
       ];
     }
     if (tab === 'experience')
-      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu' }));
+      return experiences.map((e) => ({ title: e.role, meta: `${e.company} · ${e.period}`, body: e.description, icon: 'Cpu', ...(/mand/i.test(e.company) ? { image: '/logos/mandu.jpg', fill: true } : {}) }));
     return profile.coreValues.map((v) => ({ title: v.title, meta: '', body: v.description, icon: v.icon }));
   }, [tab, educations, experiences, profile.coreValues]);
 
@@ -194,9 +195,9 @@ export const Site: React.FC = () => {
         </div>
 
         {/* cifras */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-0 px-4 md:px-12 py-10 md:py-14 max-w-[1500px] mx-auto">
-          {profile.stats.slice(0, 3).map((st, i) => (
-            <Reveal key={st.label} delay={i * 0.1} className={`md:px-8 ${i ? 'md:border-l md:border-[#0e0e0e]/40' : ''}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 px-4 md:px-12 py-10 md:py-14 max-w-[1500px] mx-auto">
+          {profile.stats.map((st, i) => (
+            <Reveal key={st.label} delay={i * 0.1} className={`lg:px-8 ${i ? 'lg:border-l lg:border-[#0e0e0e]/40' : ''}`}>
               <p className="font-display uppercase text-[clamp(3rem,6vw,5.2rem)] leading-none">{st.value}</p>
               <p className="text-[12px] leading-snug mt-2 max-w-[240px] opacity-80">
                 {st.label}. {st.sublabel}
@@ -231,6 +232,16 @@ export const Site: React.FC = () => {
               {profile.bioParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              {languages.length > 0 && (
+                <div className="md:col-span-2 mt-4 flex flex-wrap items-center gap-3">
+                  <span className="font-display uppercase text-3xl mr-2">{s.languages}</span>
+                  {languages.map((l) => (
+                    <span key={l.name} className="border border-[#0e0e0e] rounded-full px-4 py-1.5 text-[14px] bg-white/50">
+                      {l.name}
+                    </span>
+                  ))}
+                </div>
+              )}
             </Reveal>
           )}
 
@@ -263,7 +274,7 @@ export const Site: React.FC = () => {
                     style={{ background: (c.issuer && ISSUERS[c.issuer].tileBg) || TILE[i % TILE.length] }}
                   >
                     {c.image ? (
-                      <img src={c.image} alt={c.title} className="h-full w-auto max-w-full object-contain p-3" loading="lazy" />
+                      <img src={c.image} alt={c.title} className={c.fill ? 'h-full w-full object-cover' : 'h-full w-auto max-w-full object-contain p-3'} loading="lazy" />
                     ) : c.issuer ? (
                       ISSUERS[c.issuer].logo ? (
                         <img src={ISSUERS[c.issuer].logo} alt={ISSUERS[c.issuer].name} className="h-24 md:h-28 w-auto max-w-[75%] object-contain" loading="lazy" />
@@ -290,7 +301,7 @@ export const Site: React.FC = () => {
                         <ArrowUpRight size={18} />
                       </a>
                     ) : (
-                      on && <ArrowUpRight size={22} className="shrink-0 mt-1" />
+                      on && tab !== 'experience' && <ArrowUpRight size={22} className="shrink-0 mt-1" />
                     )}
                   </div>
                   {c.meta && <p className="text-[12px] opacity-70 mt-1">{c.meta}</p>}
