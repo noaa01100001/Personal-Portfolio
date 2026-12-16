@@ -8,7 +8,7 @@ export interface Issuer {
 }
 
 export const ISSUERS: Record<string, Issuer> = {
-  upc: { name: 'UPC', logo: '/logos/upc.edu.pe.png', color: '#e30613' },
+  upc: { name: 'UPC', logo: '/logos/upc.png', color: '#e30613' },
   umich: { name: 'University of Michigan', logo: '/logos/umich.edu.png', color: '#00274c' },
   upenn: { name: 'University of Pennsylvania', logo: '/logos/upenn.edu.png', color: '#011f5b' },
   umd: { name: 'University of Maryland', logo: '/logos/umd.edu.png', color: '#e21833' },

@@ -301,7 +301,7 @@ export const Site: React.FC = () => {
                         <ArrowUpRight size={18} />
                       </a>
                     ) : (
-                      on && tab !== 'experience' && <ArrowUpRight size={22} className="shrink-0 mt-1" />
+                      on && tab === 'profile' && <ArrowUpRight size={22} className="shrink-0 mt-1" />
                     )}
                   </div>
                   {c.meta && <p className="text-[12px] opacity-70 mt-1">{c.meta}</p>}

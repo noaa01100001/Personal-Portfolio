@@ -5,21 +5,21 @@ export const initialPortfolioData: PortfolioData = {
     name: "Ainhoa Castillo Garay",
     pronouns: "she/her",
     role: "QA Trainee & Software Engineering Student",
-    headline: "QA Trainee en Mandü (Grupo Visma) y estudiante de 8vo ciclo de Ingeniería de Software (Décimo Superior en UPC). Especializada en aseguramiento de calidad, automatización de pruebas y desarrollo multiplataforma.",
+    headline: "QA Trainee en Mandü (Grupo Visma) y estudiante de 9no ciclo de Ingeniería de Software (Décimo Superior en UPC). Especializada en aseguramiento de calidad, automatización de pruebas y desarrollo multiplataforma.",
     location: "Lima, Perú",
     availability: "Disponible para oportunidades en Software Engineering",
     email: "ainhoa.c.garay@gmail.com",
     avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
     bioParagraphs: [
-      "Estudiante de 8vo ciclo de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas (UPC), perteneciente al Décimo Superior, actualmente desempeñándome como QA Trainee en Mandü (empresa del grupo Visma).",
-      "En mi día a día combino el control de calidad, diseñando y ejecutando casos de prueba manuales y automatizados con Cypress y Selenium, y gestionando incidencias en Jira, con experiencia previa como desarrolladora. Trabajé con Vue.js, Angular y Flutter en frontend, y con C#, Java y Node.js en backend, aplicando siempre principios de SOLID, DDD y metodologías ágiles como Scrum.",
+      "Estudiante de 9no ciclo de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas (UPC), perteneciente al Décimo Superior, actualmente desempeñándome como QA Trainee en Mandü (empresa del grupo Visma).",
+      "En mi día a día combino el control de calidad, diseñando y ejecutando casos de prueba manuales y automatizados con Cypress, Selenium y Playwright, y gestionando incidencias en Jira, con experiencia previa como desarrolladora. Trabajé con Vue.js, Angular y Flutter en frontend, y con C#, Java y Node.js en backend, aplicando siempre principios de SOLID, DDD y metodologías ágiles como Scrum.",
       "Paralelo a mis estudios, trabajé como Barista de Especialidad, donde desarrollé precisión técnica, capacidad de análisis bajo presión y comunicación efectiva con equipos diversos. Son habilidades que hoy aplico directamente al testing de software y al trabajo colaborativo en entornos multidisciplinarios.",
       "Este perfil híbrido entre desarrollo y calidad me permite comprender el ciclo de vida completo del software y aportar una mirada crítica, analítica y orientada al detalle en cada etapa del testing."
     ],
     coreValues: [
       {
         title: "Aseguramiento & Rigor QA",
-        description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress y Selenium para garantizar software libre de defectos y regresiones.",
+        description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress, Selenium y Playwright para garantizar software libre de defectos y regresiones.",
         icon: "ShieldCheck"
       },
       {
@@ -40,7 +40,7 @@ export const initialPortfolioData: PortfolioData = {
     ],
     stats: [
       {
-        label: "8vo Ciclo · Décimo Superior",
+        label: "9no Ciclo · Décimo Superior",
         value: "Top 10%",
         sublabel: "Ingeniería de Software UPC"
       },
@@ -304,6 +304,7 @@ export const initialPortfolioData: PortfolioData = {
       skills: [
         { name: "Cypress", category: "QA & Testing", level: "Expert", years: "1+ yrs", featured: true },
         { name: "Selenium", category: "QA & Testing", level: "Expert", years: "1+ yrs", featured: true },
+        { name: "Playwright", category: "QA & Testing", level: "Advanced", years: "1 yr", featured: true },
         { name: "Diseño de Casos de Prueba", category: "QA & Testing", level: "Expert", years: "2 yrs", featured: true },
         { name: "Pruebas Manuales & Exploratorias", category: "QA & Testing", level: "Expert", years: "2 yrs", featured: true },
         { name: "Testing de Regresión", category: "QA & Testing", level: "Expert", years: "1+ yrs", featured: true },
@@ -323,6 +324,7 @@ export const initialPortfolioData: PortfolioData = {
         { name: "Jetpack Compose", category: "Frontend", level: "Advanced", years: "1+ yrs", featured: true },
         { name: "Angular", category: "Frontend", level: "Advanced", years: "2 yrs", featured: true },
         { name: "React", category: "Frontend", level: "Proficient", years: "2 yrs", featured: true },
+        { name: "Electron (Desktop Apps)", category: "Frontend", level: "Advanced", years: "1 yr", featured: true },
         { name: "HTML5 & Semantic Web", category: "Frontend", level: "Expert", years: "3 yrs", featured: false },
         { name: "CSS3 & Tailwind CSS", category: "Frontend", level: "Expert", years: "3 yrs", featured: true },
         { name: "Diseño UX & Responsive Web", category: "Frontend", level: "Expert", years: "3 yrs", featured: false }
@@ -338,6 +340,7 @@ export const initialPortfolioData: PortfolioData = {
         { name: "Java (Spring Boot)", category: "Backend", level: "Advanced", years: "2 yrs", featured: true },
         { name: "Node.js & Express", category: "Backend", level: "Advanced", years: "2 yrs", featured: true },
         { name: "NestJS", category: "Backend", level: "Advanced", years: "1+ yrs", featured: false },
+        { name: "Prisma (ORM)", category: "Backend", level: "Advanced", years: "1 yr", featured: true },
         { name: "OpenAPI / Swagger", category: "Backend", level: "Expert", years: "2 yrs", featured: true },
         { name: "Clean Architecture", category: "Backend", level: "Expert", years: "2 yrs", featured: true },
         { name: "Domain-Driven Design (DDD)", category: "Backend", level: "Expert", years: "2 yrs", featured: true },
@@ -430,13 +433,13 @@ export const initialPortfolioData: PortfolioData = {
   educations: [
     {
       id: "edu-1",
-      degree: "Ingeniería de Software (8vo Ciclo en curso)",
+      degree: "Ingeniería de Software (9no Ciclo en curso)",
       institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
       location: "Lima, Perú",
-      period: "2023 — 2028 (8vo ciclo en curso)",
+      period: "2023 — 2027 (9no ciclo en curso)",
       honors: "Perteneciente al Décimo Superior (Top 10%)",
       details: [
-        "Estudiante de 8vo ciclo con formación integral en desarrollo de software multiplataforma, ingeniería de requerimientos, aseguramiento de la calidad, arquitecturas de software y metodologías ágiles.",
+        "Estudiante de 9no ciclo con formación integral en desarrollo de software multiplataforma, ingeniería de requerimientos, aseguramiento de la calidad, arquitecturas de software y metodologías ágiles.",
         "Enfoque en Clean Architecture, Domain-Driven Design (DDD), principios SOLID y desarrollo centrado en el usuario."
       ]
     },

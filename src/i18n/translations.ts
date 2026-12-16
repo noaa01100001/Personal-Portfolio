@@ -249,7 +249,7 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPEC // QA & SOFTWARE ENGINEERING",
       title1: "CALIDAD, ARQUITECTURA",
       title2: "& DESARROLLO DE SOFTWARE",
-      role: "QA Trainee en Mandü (Grupo Visma) · Estudiante de 8vo ciclo UPC (Décimo Superior)",
+      role: "QA Trainee en Mandü (Grupo Visma) · Estudiante de 9no ciclo UPC (Décimo Superior)",
       bioLead: "Aseguramiento riguroso de calidad mediante pruebas manuales y automatización con Cypress & Selenium, respaldado por experiencia sólida en desarrollo frontend y backend con Clean Architecture y DDD.",
       exploreProjects: "EXPLORAR PROYECTOS",
       viewResume: "VER CURRÍCULUM",
@@ -258,7 +258,7 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "DISPONIBLE",
       location: "LIMA, PERÚ · UTC-5",
       stats: {
-        academicsLabel: "8vo Ciclo · Décimo Superior",
+        academicsLabel: "9no Ciclo · Décimo Superior",
         academicsValue: "Top 10%",
         academicsSub: "Ingeniería de Software UPC",
         specializationsLabel: "Especializaciones",
@@ -284,14 +284,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "CREDENTIALS & DESTACADOS",
       credentials: [
         "QA Trainee en Mandü (Grupo Visma): diseño de casos de prueba y automatización con Cypress & Selenium.",
-        "Estudiante de 8vo ciclo y Décimo Superior (Top 10%) en Ingeniería de Software — Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "Estudiante de 9no ciclo y Décimo Superior (Top 10%) en Ingeniería de Software — Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Desarrolladora multiplataforma en Flutter, Jetpack Compose, Vue 3 y Angular bajo Clean Architecture & DDD.",
         "Certificaciones y especializaciones en Scrum Master (LearnQuest), Machine Learning on Google Cloud, Python y Gestión Ágil."
       ],
       pillars: [
         {
           title: "Aseguramiento & Rigor QA",
-          description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress y Selenium para garantizar software libre de defectos y regresiones.",
+          description: "Diseño y ejecución de casos de prueba manuales y automatización con Cypress, Selenium y Playwright para garantizar software libre de defectos y regresiones.",
           icon: "ShieldCheck"
         },
         {
@@ -499,8 +499,8 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPEC // QA & SOFTWARE ENGINEERING",
       title1: "QUALITY, ARCHITECTURE",
       title2: "& SOFTWARE DEVELOPMENT",
-      role: "QA Trainee at Mandü (Visma Group) · 8th Semester Software Engineering Student (Top 10% at UPC)",
-      bioLead: "Rigorous quality assurance combining manual testing & automation with Cypress and Selenium, backed by prior experience as a frontend and backend developer applying Clean Architecture, SOLID, and DDD.",
+      role: "QA Trainee at Mandü (Visma Group) · 9th Semester Software Engineering Student (Top 10% at UPC)",
+      bioLead: "Rigorous quality assurance combining manual testing & automation with Cypress, Selenium and Playwright, backed by prior experience as a frontend and backend developer applying Clean Architecture, SOLID, and DDD.",
       exploreProjects: "EXPLORE PROJECTS",
       viewResume: "VIEW RESUME",
       getInTouch: "DIRECT INQUIRY",
@@ -508,7 +508,7 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "AVAILABLE",
       location: "LIMA, PERU · UTC-5",
       stats: {
-        academicsLabel: "8th Semester · Top 10%",
+        academicsLabel: "9th Semester · Top 10%",
         academicsValue: "Top 10%",
         academicsSub: "UPC Software Engineering",
         specializationsLabel: "Specializations",
@@ -534,14 +534,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "KEY CREDENTIALS & HIGHLIGHTS",
       credentials: [
         "QA Trainee at Mandü (Visma Group): manual test case design, execution, and test automation with Cypress & Selenium.",
-        "8th-semester Software Engineering student ranked in the Top 10% (Décimo Superior) at Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "9th-semester Software Engineering student ranked in the Top 10% (Décimo Superior) at Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Multiplatform developer with Flutter, Jetpack Compose, Vue 3, and Angular adhering to Clean Architecture & DDD.",
         "Certifications in Scrum Master (LearnQuest), Machine Learning on Google Cloud, Python, and Agile Project Management."
       ],
       pillars: [
         {
           title: "QA Rigor & Quality Assurance",
-          description: "Designing and executing comprehensive test cases, regression suites, and automated testing with Cypress and Selenium to ensure defect-free software.",
+          description: "Designing and executing comprehensive test cases, regression suites, and automated testing with Cypress, Selenium and Playwright to ensure defect-free software.",
           icon: "ShieldCheck"
         },
         {
@@ -749,7 +749,7 @@ export const translations: Record<Language, TranslationStrings> = {
       eyebrow: "SPÉCIFICATION // QA & GÉNIE LOGICIEL",
       title1: "QUALITÉ, ARCHITECTURE",
       title2: "& DÉVELOPPEMENT LOGICIEL",
-      role: "QA Trainee chez Mandü (Groupe Visma) · Étudiante en 8e cycle UPC (Top 10% Décimo Superior)",
+      role: "QA Trainee chez Mandü (Groupe Visma) · Étudiante en 9e cycle UPC (Top 10% Décimo Superior)",
       bioLead: "Assurance qualité rigoureuse alliant tests manuels et automatisation avec Cypress & Selenium, étayée par une solide expérience en développement frontend et backend sous Clean Architecture et DDD.",
       exploreProjects: "EXPLORER LES PROJETS",
       viewResume: "VOIR LE CV",
@@ -758,7 +758,7 @@ export const translations: Record<Language, TranslationStrings> = {
       availableBadge: "DISPONIBLE",
       location: "LIMA, PÉROU · UTC-5",
       stats: {
-        academicsLabel: "8e Semestre · Top 10%",
+        academicsLabel: "9e Semestre · Top 10%",
         academicsValue: "Top 10%",
         academicsSub: "Génie Logiciel UPC",
         specializationsLabel: "Spécialisations",
@@ -784,14 +784,14 @@ export const translations: Record<Language, TranslationStrings> = {
       keyCredentialsTitle: "QUALIFICATIONS & POINTS FORTS",
       credentials: [
         "QA Trainee chez Mandü (Groupe Visma) : conception de cas de test et automatisation avec Cypress & Selenium.",
-        "Étudiante en 8e cycle classée dans le Top 10% (Décimo Superior) en Génie Logiciel — Universidad Peruana de Ciencias Aplicadas (UPC).",
+        "Étudiante en 9e cycle classée dans le Top 10% (Décimo Superior) en Génie Logiciel — Universidad Peruana de Ciencias Aplicadas (UPC).",
         "Développeuse multiplateforme en Flutter, Jetpack Compose, Vue 3 et Angular sous Clean Architecture & DDD.",
         "Certifications et spécialisations en Scrum Master (LearnQuest), Machine Learning sur Google Cloud, Python et gestion agile."
       ],
       pillars: [
         {
           title: "Assurance Qualité & Rigueur QA",
-          description: "Conception et exécution de cas de tests manuels et automatisés avec Cypress et Selenium pour garantir un logiciel sans défauts ni régressions.",
+          description: "Conception et exécution de cas de tests manuels et automatisés avec Cypress, Selenium et Playwright pour garantir un logiciel sans défauts ni régressions.",
           icon: "ShieldCheck"
         },
         {
@@ -990,21 +990,21 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       name: "Ainhoa Castillo Garay",
       pronouns: "she/her",
       role: "QA Trainee & Software Engineering Student",
-      headline: "QA Trainee at Mandü (Visma Group) and 8th-semester Software Engineering student (Top 10% at UPC). Specializing in quality assurance, test automation, and multiplatform software engineering.",
+      headline: "QA Trainee at Mandü (Visma Group) and 9th-semester Software Engineering student (Top 10% at UPC). Specializing in quality assurance, test automation, and multiplatform software engineering.",
       location: "Lima, Peru",
       availability: "Available for Software Engineering opportunities",
       email: "ainhoa.c.garay@gmail.com",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
       bioParagraphs: [
-        "8th-semester Software Engineering student at Universidad Peruana de Ciencias Aplicadas (UPC), ranked in the Top 10% (Décimo Superior), currently working as a QA Trainee at Mandü (a Visma group company).",
-        "In my day-to-day work, I combine quality assurance—designing and executing manual and automated test cases with Cypress and Selenium, and managing defects in Jira—with previous experience as a developer. I worked with Vue.js, Angular, and Flutter on frontend, and with C#, Java, and Node.js on backend, always applying SOLID principles, DDD, and agile methodologies like Scrum.",
+        "9th-semester Software Engineering student at Universidad Peruana de Ciencias Aplicadas (UPC), ranked in the Top 10% (Décimo Superior), currently working as a QA Trainee at Mandü (a Visma group company).",
+        "In my day-to-day work, I combine quality assurance—designing and executing manual and automated test cases with Cypress, Selenium and Playwright, and managing defects in Jira—with previous experience as a developer. I worked with Vue.js, Angular, and Flutter on frontend, and with C#, Java, and Node.js on backend, always applying SOLID principles, DDD, and agile methodologies like Scrum.",
         "This hybrid profile between development and quality enables me to understand the complete software development lifecycle and contribute a critical, analytical, detail-oriented perspective across every stage of testing.",
         "Parallel to my studies, I worked as a Specialty Barista, where I honed technical precision, analytical reasoning under pressure, and effective communication with diverse teams. These are skills I directly apply today to software testing and collaborative problem-solving in multidisciplinary environments."
       ],
       coreValues: [
         {
           title: "QA Rigor & Quality Assurance",
-          description: "Designing and executing manual and automated test suites with Cypress and Selenium to guarantee defect-free software without regressions.",
+          description: "Designing and executing manual and automated test suites with Cypress, Selenium and Playwright to guarantee defect-free software without regressions.",
           icon: "ShieldCheck"
         },
         {
@@ -1025,7 +1025,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       ],
       stats: [
         {
-          label: "8th Semester · Top 10%",
+          label: "9th Semester · Top 10%",
           value: "Top 10%",
           sublabel: "UPC Software Engineering"
         },
@@ -1282,13 +1282,13 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     educations: [
       {
         id: "edu-1",
-        degree: "B.S. in Software Engineering (8th Semester in progress)",
+        degree: "B.S. in Software Engineering (9th Semester in progress)",
         institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
         location: "Lima, Peru",
-        period: "2023 — 2028 (8th semester in progress)",
+        period: "2023 — 2027 (9th semester in progress)",
         honors: "Ranked in the Top 10% (Décimo Superior)",
         details: [
-          "8th-semester student with comprehensive coursework in multiplatform software development, requirements engineering, quality assurance, software architectures, and agile methodologies.",
+          "9th-semester student with comprehensive coursework in multiplatform software development, requirements engineering, quality assurance, software architectures, and agile methodologies.",
           "Core focus on Clean Architecture, Domain-Driven Design (DDD), SOLID principles, and user-centric systems design."
         ]
       },
@@ -1360,21 +1360,21 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       name: "Ainhoa Castillo Garay",
       pronouns: "elle",
       role: "QA Trainee & Étudiante en Génie Logiciel",
-      headline: "QA Trainee chez Mandü (Groupe Visma) et étudiante en 8e cycle de Génie Logiciel (Top 10% Décimo Superior à l'UPC). Spécialisée en assurance qualité, automatisation de tests et développement logiciel multiplateforme.",
+      headline: "QA Trainee chez Mandü (Groupe Visma) et étudiante en 9e cycle de Génie Logiciel (Top 10% Décimo Superior à l'UPC). Spécialisée en assurance qualité, automatisation de tests et développement logiciel multiplateforme.",
       location: "Lima, Pérou",
       availability: "Disponible pour des opportunités en génie logiciel",
       email: "ainhoa.c.garay@gmail.com",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
       bioParagraphs: [
-        "Étudiante en 8ème cycle de Génie Logiciel à l'Universidad Peruana de Ciencias Aplicadas (UPC), classée dans le Décimo Superior (Top 10%), occupant actuellement le poste de QA Trainee chez Mandü (société du groupe Visma).",
-        "Au quotidien, je combine le contrôle qualité—conception et exécution de cas de tests manuels et automatisés avec Cypress et Selenium, et gestion des anomalies sur Jira—avec une expérience préalable de développeuse. J'ai travaillé avec Vue.js, Angular et Flutter en frontend, et avec C#, Java et Node.js en backend, en appliquant rigoureusement les principes SOLID, le DDD et les méthodes agiles comme Scrum.",
+        "Étudiante en 9ème cycle de Génie Logiciel à l'Universidad Peruana de Ciencias Aplicadas (UPC), classée dans le Décimo Superior (Top 10%), occupant actuellement le poste de QA Trainee chez Mandü (société du groupe Visma).",
+        "Au quotidien, je combine le contrôle qualité—conception et exécution de cas de tests manuels et automatisés avec Cypress, Selenium et Playwright, et gestion des anomalies sur Jira—avec une expérience préalable de développeuse. J'ai travaillé avec Vue.js, Angular et Flutter en frontend, et avec C#, Java et Node.js en backend, en appliquant rigoureusement les principes SOLID, le DDD et les méthodes agiles comme Scrum.",
         "Ce profil hybride entre développement et qualité me permet de comprendre l'intégralité du cycle de vie logiciel (SDLC) et d'apporter un regard critique, analytique et soucieux du détail à chaque étape des tests.",
         "Parallèlement à mes études, j'ai exercé comme Barista de Spécialité, où j'ai développé une grande précision technique, une capacité d'analyse sous pression et une communication efficace avec des équipes variées. Ce sont des compétences que j'applique aujourd'hui directement aux tests logiciels et au travail collaboratif dans des contextes pluridisciplinaires."
       ],
       coreValues: [
         {
           title: "Assurance Qualité & Rigueur QA",
-          description: "Conception et exécution de plans de tests manuels et automatisés avec Cypress et Selenium pour garantir un logiciel fiable et sans régressions.",
+          description: "Conception et exécution de plans de tests manuels et automatisés avec Cypress, Selenium et Playwright pour garantir un logiciel fiable et sans régressions.",
           icon: "ShieldCheck"
         },
         {
@@ -1395,7 +1395,7 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
       ],
       stats: [
         {
-          label: "8e Semestre · Top 10%",
+          label: "9e Semestre · Top 10%",
           value: "Top 10%",
           sublabel: "Génie Logiciel UPC"
         },
@@ -1652,13 +1652,13 @@ export const localizedPortfolioData: Record<Language, PortfolioData> = {
     educations: [
       {
         id: "edu-1",
-        degree: "Licence en Génie Logiciel (8e cycle en cours)",
+        degree: "Licence en Génie Logiciel (9e cycle en cours)",
         institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
         location: "Lima, Pérou",
-        period: "2023 — 2028 (8e cycle en cours)",
+        period: "2023 — 2027 (9e cycle en cours)",
         honors: "Classée dans le Top 10% (Décimo Superior)",
         details: [
-          "Étudiante en 8e cycle avec formation approfondie en ingénierie logicielle multiplateforme, recueil des exigences, assurance qualité, architectures logicielles et méthodes agiles.",
+          "Étudiante en 9e cycle avec formation approfondie en ingénierie logicielle multiplateforme, recueil des exigences, assurance qualité, architectures logicielles et méthodes agiles.",
           "Spécialisation en Clean Architecture, Domain-Driven Design (DDD), principes SOLID et ergonomie logicielle."
         ]
       },
