@@ -8,7 +8,7 @@ import { SS } from './strings';
 import { ProjectItem } from '../types';
 import { CERTIFICATES, ISSUERS } from './certificates';
 
-interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string }
+interface InfoCard { title: string; meta: string; body: string; icon: string; issuer?: string; pdf?: string; image?: string }
 
 const C = {
   blue: '#cfe3f5',
@@ -108,7 +108,7 @@ export const Site: React.FC = () => {
       const degree = educations[0];
       return [
         { title: degree.degree, meta: degree.period, body: `${degree.institution}${degree.honors ? ' · ' + degree.honors : ''}`, icon: 'Sparkles', issuer: 'upc' },
-        ...CERTIFICATES.map((c) => ({ title: c.title, meta: `${ISSUERS[c.issuer].name} · ${c.date}`, body: '', icon: 'Sparkles', issuer: c.issuer as string, pdf: `/certificates/${c.pdf}` })),
+        ...CERTIFICATES.map((c) => ({ title: c.title, meta: `${c.issuerLabel ?? ISSUERS[c.issuer].name} · ${c.date}`, body: '', icon: 'Sparkles', issuer: c.issuer as string, pdf: c.pdf ? `/certificates/${c.pdf}` : c.url, image: c.image })),
       ];
     }
     if (tab === 'experience')
@@ -264,11 +264,13 @@ export const Site: React.FC = () => {
                   <p className="font-display text-6xl leading-none mb-3">{String(i + 1).padStart(2, '0')}</p>
                   <div
                     className="h-[210px] md:h-[250px] flex items-center justify-center"
-                    style={{ background: TILE[i % TILE.length] }}
+                    style={{ background: (c.issuer && ISSUERS[c.issuer].tileBg) || TILE[i % TILE.length] }}
                   >
-                    {c.issuer ? (
+                    {c.image ? (
+                      <img src={c.image} alt={c.title} className="h-full w-auto max-w-full object-contain p-3" loading="lazy" />
+                    ) : c.issuer ? (
                       ISSUERS[c.issuer].logo ? (
-                        <img src={ISSUERS[c.issuer].logo} alt={ISSUERS[c.issuer].name} className="h-24 w-24 md:h-28 md:w-28 object-contain" loading="lazy" />
+                        <img src={ISSUERS[c.issuer].logo} alt={ISSUERS[c.issuer].name} className="h-24 md:h-28 w-auto max-w-[75%] object-contain" loading="lazy" />
                       ) : (
                         <span className="font-display text-7xl md:text-8xl leading-none" style={{ color: ISSUERS[c.issuer].color }}>
                           {ISSUERS[c.issuer].badge}
