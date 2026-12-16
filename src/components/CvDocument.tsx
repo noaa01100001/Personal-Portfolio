@@ -1,3 +1,4 @@
+import { asset } from '../utils/asset';
 import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CERTIFICATES, ISSUERS } from '../site/certificates';
@@ -42,7 +43,7 @@ export const CvDocument: React.FC = () => {
       style={{ width: '210mm', padding: '0 14mm', boxSizing: 'border-box' }}
     >
       <header className="flex items-center gap-5 rounded-[14px] bg-[#fdf3bf] p-5">
-        <img src="/ainhoa.png" alt="" className="w-[27mm] h-[31mm] object-cover rounded-[10px] border-[1.5px] border-[#0e0e0e]" />
+        <img src={asset('ainhoa.png')} alt="" className="w-[27mm] h-[31mm] object-cover rounded-[10px] border-[1.5px] border-[#0e0e0e]" />
         <div className="flex-1">
           <h1 className="font-display uppercase text-[34pt] leading-[0.9]">{profile.name}</h1>
           <p className="font-display uppercase text-[14pt] opacity-70 mt-1">{profile.role}</p>
